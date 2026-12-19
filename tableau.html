@@ -52,6 +52,7 @@ button{font:inherit;cursor:pointer}
 </button>
 </sc-for>
 </div>
+<a href="index.html" style="margin-left: auto; min-height: 48px; padding: 0 18px; display: flex; align-items: center; gap: 8px; border: 2px solid #C8102E; background: #FFFFFF; color: #C8102E; font-weight: 700; font-size: 15px; text-decoration: none"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>Quitter la démo</a>
 </div>
 
 <div role="alert" style="background: #C8102E; color: #FFFFFF; padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
@@ -165,6 +166,15 @@ button{font:inherit;cursor:pointer}
 </button>
 </sc-for>
 </div>
+<div role="group" aria-label="Filtrer par nature de la haine" style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #5E5E5E; margin-right: 4px">Nature</span>
+<sc-for list="{{ cats }}" as="c" hint-placeholder-count="4">
+<button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.pressed }}" style="min-height: 44px; padding: 0 12px; font-size: 14px; font-weight: 600; border: 2px solid #111111; background: {{ c.bg }}; color: {{ c.color }}; display: flex; align-items: center; gap: 8px">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ c.icon }}"></path></svg>
+<span>{{ c.label }}</span><span style="font-weight: 800">{{ c.count }}</span>
+</button>
+</sc-for>
+</div>
 
 <sc-for list="{{ items }}" as="m" hint-placeholder-count="7">
 <article style="border: {{ m.border }}; background: {{ m.bg }}; padding: 18px 20px; display: flex; gap: 18px">
@@ -179,6 +189,7 @@ button{font:inherit;cursor:pointer}
 <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px">
 <div style="display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: #5E5E5E">
 <span style="font-weight: 700; color: {{ m.levelColor }}">{{ m.levelLabel }}</span>
+<sc-for list="{{ m.tags }}" as="tg" hint-placeholder-count="1"><span style="display: inline-flex; align-items: center; gap: 4px; border: 1px solid #111111; padding: 0 6px; color: #111111; font-weight: 600"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ tg.icon }}"></path></svg>{{ tg.label }}</span></sc-for>
 <span>{{ m.platform }}</span><span>{{ m.author }}</span><span>{{ m.time }}</span>
 </div>
 <sc-if value="{{ m.shown }}" hint-placeholder-val="{{ true }}">
@@ -219,6 +230,9 @@ button{font:inherit;cursor:pointer}
 </div>
 </article>
 </sc-for>
+<sc-if value="{{ noItems }}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; padding: 20px; border: 1px dashed #5E5E5E; font-size: 15px; color: #2B2B2B">Aucun message de cet exemple ne correspond à ces filtres. <button type="button" onClick="{{ resetFilters }}" style="min-height: 44px; padding: 0 12px; margin-left: 6px; border: 1px solid #111111; background: #FFFFFF; color: #111111; font-weight: 600">Tout afficher</button></p>
+</sc-if>
 </section>
 
 <aside style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
@@ -274,8 +288,11 @@ button{font:inherit;cursor:pointer}
 <div id="recidivistes" style="border: 2px solid #111111; padding: 20px">
 <h2 style="margin: 0 0 14px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 18px">Comptes récidivistes</h2>
 <sc-for list="{{ p.repeaters }}" as="r" hint-placeholder-count="3">
-<div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid #F2F2F2; font-size: 14px">
-<span style="font-weight: 600">{{ r.handle }}</span><span style="color: #5E5E5E; text-align: right">{{ r.info }}</span>
+<div style="padding: 10px 0; border-top: 1px solid #F2F2F2; font-size: 14px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; gap: 12px"><span style="font-weight: 600">{{ r.handle }}</span><span style="color: #5E5E5E; text-align: right">{{ r.info }}</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{ r.profile }}" as="rp" hint-placeholder-count="2"><span style="display: inline-flex; align-items: center; gap: 4px; background: #F2F2F2; padding: 2px 8px; font-size: 13px; color: #111111"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ rp.icon }}"></path></svg>{{ rp.label }} <strong>{{ rp.count }}</strong></span></sc-for>
+</div>
 </div>
 </sc-for>
 </div>
@@ -298,7 +315,7 @@ button{font:inherit;cursor:pointer}
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { persona: 'collette', filter: 'all', revealed: {}, parades: { parents: true, ecole: true, soutien: true, reponse: false }, hover: null, love: {}, drafts: {}, sent: {} };
+    this.state = { persona: 'collette', filter: 'all', cat: null, revealed: {}, parades: { parents: true, ecole: true, soutien: true, reponse: false }, hover: null, love: {}, drafts: {}, sent: {} };
   }
   data() {
     return {
@@ -310,7 +327,9 @@ class Component extends DCLogic {
         alertText: 'Revue par notre équipe. Le dossier de preuve est prêt. Votre personne de confiance a été prévenue.', alertCta: 'Voir le dossier',
         kpis: [['Commentaires lus', '31 406', 'Instagram et Facebook', '#111111'], ['Cœurs verts', '1 240', 'Mis en avant', 'heart'], ['Avec ligne rouge', '162', 'Masqués de votre fil', '#C8102E'], ['Menaces (niveaux 4–5)', '9', 'Toutes revues par l’équipe', '#8E0E19'], ['Comptes récidivistes', '6', '3 messages ou plus', '#111111'], ['Harceleurs calmés', '14', 22, 'calm']],
         counts: [89, 41, 23, 7, 2],
-        repeaters: [['@gilles.qc.1974', '14 messages · niveau 3'], ['@orage_noir_77', '4 messages · niveau 5'], ['@meteo_mensonge', '6 messages · niveau 4']],
+        repeaters: [['@gilles.qc.1974', '14 messages · niveau 3', [['misogynie', 12], ['apparence', 5]]], ['@orage_noir_77', '4 messages · niveau 5', [['misogynie', 3], ['mepris', 2]]], ['@meteo_mensonge', '6 messages · niveau 4', [['mepris', 6]]]],
+        cats: { misogynie: 71, mepris: 64, apparence: 38 },
+        tags: [[], [], [], ['misogynie'], ['apparence', 'mepris'], ['mepris'], []],
         dossierTitle: 'Dossier de preuve', dossierText: '9 messages de niveau 4 et 5, horodatés, avec captures, liens et identifiants des comptes. Prêt à remettre à la police ou à un avocat.', dossierCta: 'Exporter le dossier (PDF)',
         msgs: [
           [-1, 'Instagram · commentaire', '@jardin_de_suzanne', 'il y a 20 min', 'Merci Collette ! Grâce à vous, j’ai rentré mes tomates juste avant l’orage.'],
@@ -330,14 +349,16 @@ class Component extends DCLogic {
         alertText: 'Confirmée par notre équipe. Dossier prêt pour la sécurité de l’Assemblée et la police. Votre attachée politique a été prévenue.', alertCta: 'Voir le dossier',
         kpis: [['Commentaires lus', '118 230', 'Pic le jour du dépôt du budget', '#111111'], ['Cœurs verts', '3 410', 'Mis en avant', 'heart'], ['Avec ligne rouge', '1 204', 'Masqués de votre fil', '#C8102E'], ['Menaces (niveaux 4–5)', '31', 'Toutes revues par l’équipe', '#8E0E19'], ['Attaque coordonnée', '1', '212 comptes, même message', '#111111'], ['Harceleurs calmés', '31', 58, 'calm']],
         counts: [612, 388, 173, 27, 4],
-        repeaters: [['Groupe « Dehors St-Paul »', '212 comptes · niveau 3'], ['@vrai_contribuable', '9 messages · niveau 4'], ['@patriote_1608', '3 messages · niveau 5']],
+        repeaters: [['Groupe « Dehors St-Paul »', '212 comptes · niveau 3', [['politique', 212]]], ['@vrai_contribuable', '9 messages · niveau 4', [['politique', 9], ['homophobie', 4]]], ['@patriote_1608', '3 messages · niveau 5', [['homophobie', 3], ['politique', 3]]]],
+        cats: { politique: 640, mepris: 310, homophobie: 234, apparence: 120 },
+        tags: [[], ['politique'], ['politique'], ['politique'], ['homophobie', 'mepris'], ['politique'], []],
         dossierTitle: 'Dossier de preuve', dossierText: '31 messages de niveau 4 et 5 et le relevé de l’attaque coordonnée, horodatés. Prêt pour la sécurité de l’Assemblée, la police ou un avocat.', dossierCta: 'Exporter le dossier (PDF)',
         msgs: [
           [-1, 'Facebook · commentaire', '@helene.gagnon', 'il y a 1 h', 'Merci d’être venu au CHSLD la semaine dernière. Mon père en parle encore. Lâchez pas.'],
           [5, 'X · réponse', '@patriote_1608', 'il y a 40 min', 'Si ton budget passe, je m’occupe de toi personnellement. Tu finiras pas ton mandat.', 'Confirmé par l’équipe · transmis à la sécurité'],
           [4, 'Facebook · commentaire', '@vrai_contribuable', 'il y a 3 h', 'On connaît l’adresse de ton bureau de comté. On va aller te parler, pis pas gentiment.', 'En revue par l’équipe'],
           [3, 'Facebook · 212 commentaires identiques', 'Groupe « Dehors St-Paul »', 'depuis hier', 'Tout le monde sur sa page. On le lâche pas tant qu’il démissionne pas.', 'Attaque coordonnée détectée · signalée à Meta'],
-          [2, 'X · réponse', '@jf_b', 'hier', 'Espèce de clown incompétent. Démissionne.', 'Masqué de votre fil'],
+          [2, 'X · réponse', '@jf_b', 'hier', 'Espèce de clown. Retourne dans ton Village gai au lieu de faire des budgets.', 'Masqué de votre fil'],
           [1, 'Instagram · commentaire', '@luc.marois', 'hier', 'Encore un politicien déconnecté qui vit sur notre dos.', 'Masqué de votre fil'],
           [0, 'Facebook · commentaire', '@citoyenne.abitibi', 'hier', 'Votre budget oublie complètement les régions. Expliquez-nous pourquoi.', 'Critique légitime · laissé visible']
         ]
@@ -350,14 +371,16 @@ class Component extends DCLogic {
         alertText: 'Confirmée par notre équipe. Dossier prêt pour la police. Une vague de faux avis sur votre spatule est aussi en cours.', alertCta: 'Voir le dossier',
         kpis: [['Commentaires lus', '64 870', 'Depuis le lancement de la spatule', '#111111'], ['Cœurs verts', '5 980', 'Mis en avant', 'heart'], ['Avec ligne rouge', '486', 'Masqués de votre fil', '#C8102E'], ['Menaces (niveaux 4–5)', '5', 'Toutes revues par l’équipe', '#8E0E19'], ['Faux comptes détectés', '22', 'Créés en moins de 24 h', '#111111'], ['Harceleurs calmés', '19', 26, 'calm']],
         counts: [301, 129, 51, 4, 1],
-        repeaters: [['22 comptes créés hier', 'même texte · niveau 3'], ['@vrai_chef_mtl', '11 messages · niveau 2'], ['@spatule_de_trop', '2 messages · niveau 5']],
+        repeaters: [['22 comptes créés hier', 'même texte · niveau 3', [['mepris', 22]]], ['@vrai_chef_mtl', '11 messages · niveau 2', [['racisme', 8], ['mepris', 11]]], ['@spatule_de_trop', '2 messages · niveau 5', [['mepris', 2]]]],
+        cats: { mepris: 260, racisme: 142, apparence: 61 },
+        tags: [[], ['mepris'], [], ['mepris'], ['racisme', 'mepris'], ['mepris'], []],
         dossierTitle: 'Dossier de preuve', dossierText: '5 menaces et le relevé des 22 faux comptes, horodatés. Prêt pour la police, un avocat ou le service de fraude des plateformes de vente.', dossierCta: 'Exporter le dossier (PDF)',
         msgs: [
           [-1, 'YouTube · commentaire', '@famille.roy', 'il y a 2 h', 'Ma fille de 10 ans cuisine avec votre spatule tous les dimanches. Merci de lui donner le goût !'],
           [5, 'Instagram · message direct', '@spatule_de_trop', 'il y a 25 min', 'Je vais te planter ta spatule dans la gorge, devant tes caméras.', 'Confirmé par l’équipe · ajouté au dossier'],
           [4, 'TikTok · commentaire', '@anonyme_9821', 'il y a 4 h', 'Je sais où est ton resto. Ce serait dommage qu’il passe au feu.', 'En revue par l’équipe'],
           [3, 'YouTube · 22 commentaires identiques', '22 comptes créés hier', 'depuis hier', 'ARNAQUE. N’achetez pas. Alberto est un fraudeur.', 'Campagne de faux avis détectée · signalée'],
-          [2, 'Instagram · commentaire', '@vrai_chef_mtl', 'hier', 'Gros vendu arrogant. T’as rien inventé, tu vends du bois.', 'Masqué de votre fil'],
+          [2, 'Instagram · commentaire', '@vrai_chef_mtl', 'hier', 'Gros vendu arrogant. Retourne faire tes pâtes chez vous, t’as rien inventé.', 'Masqué de votre fil'],
           [1, 'TikTok · commentaire', '@nico.cuisine', 'hier', '50 $ pour un bout de bois. Faut être cave pour acheter ça.', 'Masqué de votre fil'],
           [0, 'YouTube · commentaire', '@marie.l', 'hier', 'J’ai acheté la spatule, elle a fendu après deux semaines. Déçue.', 'Critique légitime · laissé visible']
         ]
@@ -370,7 +393,9 @@ class Component extends DCLogic {
         alertText: 'Tes parents ont été prévenus, comme tu l’as choisi. Tu n’es pas seule : Tel-jeunes, 1 800 263-2266, jour et nuit.', alertCta: 'Voir ce qui a été fait',
         kpis: [['Messages lus', '2 314', 'Instagram et TikTok', '#111111'], ['Cœurs verts', '46', 'Mis en avant pour toi', 'heart'], ['Avec ligne rouge', '97', 'Masqués de ton fil', '#C8102E'], ['Niveaux 4–5', '4', 'Parents prévenus', '#8E0E19'], ['Élèves impliqués', '5', 'Même école', '#111111'], ['Auteurs calmés', '2', 3, 'calm']],
         counts: [38, 31, 24, 3, 1],
-        repeaters: [['Groupe « Tout le monde déteste É-R »', '34 membres · niveau 3'], ['Compte A (élève)', '12 messages · niveau 4'], ['Compte B (élève)', '1 message · niveau 5']],
+        repeaters: [['Groupe « Tout le monde déteste É-R »', '34 membres · niveau 3', [['exclusion', 34], ['apparence', 20]]], ['Compte A (élève)', '12 messages · niveau 4', [['apparence', 7], ['exclusion', 5]]], ['Compte B (élève)', '1 message · niveau 5', [['exclusion', 1]]]],
+        cats: { exclusion: 52, apparence: 41, misogynie: 9 },
+        tags: [[], ['exclusion'], [], ['exclusion', 'apparence'], ['apparence'], ['exclusion'], []],
         dossierTitle: 'Dossier pour l’école et les parents', dossierText: 'Messages classés et horodatés, identités des comptes protégées. Prêt pour la direction de l’école dans le cadre de son plan contre l’intimidation, et pour la police aux niveaux 4 et 5.', dossierCta: 'Préparer le dossier (PDF)',
         msgs: [
           [-1, 'Instagram · message direct', 'Léa (amie)', 'il y a 5 min', 'T’es ma meilleure amie et je suis avec toi. Demain on dîne ensemble, OK ?'],
@@ -407,9 +432,24 @@ class Component extends DCLogic {
     var order = ['collette', 'depute', 'chef', 'ado'];
     var personas = order.map(function (id) {
       var sel = id === pid;
-      return { short: all[id].short, tag: all[id].tag, pressed: sel ? 'true' : 'false', bg: sel ? '#111111' : '#FFFFFF', color: sel ? '#FFFFFF' : '#111111', pick: function () { self.setState({ persona: id, filter: 'all', hover: null, love: {} }); } };
+      return { short: all[id].short, tag: all[id].tag, pressed: sel ? 'true' : 'false', bg: sel ? '#111111' : '#FFFFFF', color: sel ? '#FFFFFF' : '#111111', pick: function () { self.setState({ persona: id, filter: 'all', cat: null, hover: null, love: {} }); } };
     });
     var sentCount = Object.keys(this.state.sent).filter(function (k) { return k.indexOf(pid) === 0 && self.state.sent[k]; }).length;
+    var CATS = {
+      misogynie: { label: 'Misogynie', short: 'Misogynie', icon: 'M12 3a5 5 0 1 0 0 10a5 5 0 1 0 0-10 M12 13v8 M8.5 17.5h7' },
+      homophobie: { label: 'Homophobie', short: 'Homophobie', icon: 'M9 6a6 6 0 1 0 0 12a6 6 0 1 0 0-12 M15 6a6 6 0 1 0 0 12a6 6 0 1 0 0-12' },
+      racisme: { label: 'Racisme et xénophobie', short: 'Racisme', icon: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M3 12h18 M12 3c3.5 3.5 3.5 14.5 0 18 M12 3c-3.5 3.5-3.5 14.5 0 18' },
+      politique: { label: 'Haine politique', short: 'Politique', icon: 'M4 11h16v10H4z M8 11V4h8v7 M10 7.5h4' },
+      apparence: { label: 'Apparence physique', short: 'Apparence', icon: 'M2 12s3.6-6.5 10-6.5 10 6.5 10 6.5-3.6 6.5-10 6.5S2 12 2 12z M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6' },
+      mepris: { label: 'Mépris professionnel', short: 'Mépris', icon: 'M7 13V4 M7 13l4.5 7c1.2 0 2-1 1.7-2.2L12.5 15H18a2 2 0 0 0 2-2.3l-1-6A2 2 0 0 0 17 5H7 M3 4h4v9H3z' },
+      exclusion: { label: 'Exclusion', short: 'Exclusion', icon: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M5.6 5.6l12.8 12.8' }
+    };
+    var catSel = this.state.cat;
+    var cats = Object.keys(src.cats).map(function (id) {
+      var sel = id === catSel;
+      return { id: id, label: CATS[id].label, icon: CATS[id].icon, count: String(src.cats[id]).replace(/\B(?=(\d{3})+(?!\d))/g, ' '), pressed: sel ? 'true' : 'false', bg: sel ? '#111111' : '#FFFFFF', color: sel ? '#FFFFFF' : '#111111',
+        pick: function () { self.setState({ cat: sel ? null : id }); } };
+    });
     var kindMsg = src.msgs.filter(function (m) { return m[0] === -1; })[0];
     var p = Object.assign({}, src, {
       bestHeart: kindMsg ? kindMsg[4] : '',
@@ -423,13 +463,13 @@ class Component extends DCLogic {
         }
         return { label: k[0], value: k[1], sub: k[2], color: h ? GREEN : k[3], border: h ? GREEN : '#111111', bg: h ? '#EEF7F1' : '#FFFFFF' };
       }),
-      repeaters: src.repeaters.map(function (r) { return { handle: r[0], info: r[1] }; })
+      repeaters: src.repeaters.map(function (r) { return { handle: r[0], info: r[1], profile: (r[2] || []).map(function (x) { return { label: CATS[x[0]].short, icon: CATS[x[0]].icon, count: x[1] }; }) }; })
     });
     var filter = this.state.filter;
     var revealed = this.state.revealed;
     var items = src.msgs.map(function (m, i) {
-      return { id: pid + i, n: m[0], platform: m[1], author: m[2], time: m[3], text: m[4], status: m[5] || '' };
-    }).filter(function (m) { return filter === 'all' || m.n === filter; }).map(function (m) {
+      return { id: pid + i, n: m[0], platform: m[1], author: m[2], time: m[3], text: m[4], status: m[5] || '', tagIds: (src.tags && src.tags[i]) || [] };
+    }).filter(function (m) { return (filter === 'all' || m.n === filter) && (!catSel || m.tagIds.indexOf(catSel) !== -1); }).map(function (m) {
       var kind = m.n === -1;
       var bars = [];
       for (var i = 0; i < 5; i++) bars.push({ color: i < m.n ? '#C8102E' : '#E4E4E4' });
@@ -459,7 +499,8 @@ class Component extends DCLogic {
       };
       var open = !sensitive || !!revealed[m.id];
       return Object.assign({}, m, love, {
-        kind: kind, notKind: !kind, bars: bars,
+        kind: kind, notKind: !kind,
+        tags: m.tagIds.map(function (x) { return { label: CATS[x].short, icon: CATS[x].icon }; }), bars: bars,
         border: kind ? '2px solid ' + GREEN : '1px solid #D9D9D9',
         bg: kind ? '#EEF7F1' : '#FFFFFF',
         levelLabel: kind ? 'Cœur vert · message bienveillant' : (m.n === 0 ? '' : m.n + (m.n === 1 ? ' ligne · ' : ' lignes · ')) + names[m.n],
@@ -579,7 +620,8 @@ class Component extends DCLogic {
       });
     });
     return {
-      p: p, chart: chart, personas: personas, items: items, filters: filters, dist: dist, parades: parades,
+      p: p, chart: chart, personas: personas, items: items, cats: cats, noItems: items.length === 0,
+      resetFilters: function () { self.setState({ filter: 'all', cat: null }); }, filters: filters, dist: dist, parades: parades,
       showHearts: function () { self.setState({ filter: -1 }); }
     };
   }
