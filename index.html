@@ -348,14 +348,14 @@ a{color:#C8102E}a:hover{color:#8A0B20}
 </div>
 <div style="display: flex; flex-direction: column; gap: 6px; margin-top: 16px"><label for="j-message" style="font-size: 14px; font-weight: 700">Votre message</label><textarea id="j-message" rows="4" style="font: inherit; font-size: 16px; padding: 12px 14px; border: 1px solid #111111; border-radius: 8px; resize: vertical"></textarea></div>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 20px">
-<button type="button" class="rl-btn" onClick="{{ joinSend }}" style="min-height: 48px; padding: 0 22px; border: 0; background: #C8102E; color: #FFFFFF; font-weight: 700; font-size: 16px; border-radius: 8px">Envoyer</button>
-<span style="font-size: 13px; color: #5E5E5E">Les inscriptions ouvrent bientôt. Pour l’instant, rien n’est envoyé.</span>
+<button type="button" class="rl-btn" onClick="{{ joinSend }}" style="min-height: 48px; padding: 0 22px; border: 0; background: #C8102E; color: #FFFFFF; font-weight: 700; font-size: 16px; border-radius: 8px">Préparer mon courriel</button>
+<span style="font-size: 13px; color: #5E5E5E">Votre logiciel de courriel s’ouvrira avec le message prêt à envoyer à <a href="mailto:info@ligne-rouge.ca">info@ligne-rouge.ca</a>.</span>
 </div>
 </sc-if>
 <sc-if value="{{ joinDone }}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column; gap: 12px">
 <h3 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 26px">Merci de votre intérêt.</h3>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #2B2B2B">Les inscriptions au projet pilote ouvrent très bientôt. Ce formulaire est encore une maquette : votre message n’a pas été envoyé.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #2B2B2B">Votre logiciel de courriel s’est ouvert avec votre message. Il ne reste qu’à l’envoyer. Si rien ne s’est ouvert, écrivez-nous directement à <a href="mailto:info@ligne-rouge.ca">info@ligne-rouge.ca</a>.</p>
 <button type="button" onClick="{{ joinReset }}" style="align-self: flex-start; min-height: 44px; padding: 0 16px; border: 1px solid #111111; background: #FFFFFF; color: #111111; font-weight: 600; border-radius: 8px">Revenir au formulaire</button>
 </div>
 </sc-if>
@@ -398,7 +398,13 @@ class Component extends DCLogic {
     var fmt = function (n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); };
     return {
       joinOpen: !st.joined, joinDone: !!st.joined,
-      joinSend: function () { self.setState({ joined: true }); },
+      joinSend: function () {
+        var v = function (id) { var e = document.getElementById(id); return e ? e.value.trim() : ''; };
+        var body = 'Nom : ' + v('j-nom') + '\nCourriel : ' + v('j-courriel') + '\nProfil : ' + v('j-profil') + '\nRéseaux : ' + v('j-reseaux') + '\n\n' + v('j-message');
+        var subject = 'Projet pilote · ' + (v('j-nom') || 'nouvelle inscription');
+        window.location.href = 'mailto:info@ligne-rouge.ca?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        self.setState({ joined: true });
+      },
       joinReset: function () { self.setState({ joined: false }); },
       loveIdle: st.love === 'idle', loveOpen: st.love === 'open', loveSent: st.love === 'sent',
       suggestion: sugg[st.variant % sugg.length],
