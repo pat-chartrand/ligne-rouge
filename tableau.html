@@ -300,7 +300,8 @@ button{font:inherit;cursor:pointer}
 <div id="dossier" style="border: 3px solid #C8102E; padding: 20px; display: flex; flex-direction: column; gap: 12px">
 <h2 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 18px">{{ p.dossierTitle }}</h2>
 <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #2B2B2B">{{ p.dossierText }}</p>
-<a class="rl-btn" href="#dossier" style="background: #C8102E; color: #FFFFFF; text-decoration: none; padding: 13px 16px; font-weight: 600; text-align: center">{{ p.dossierCta }}</a>
+<a class="rl-btn" href="dossier.html" style="background: #C8102E; color: #FFFFFF; text-decoration: none; padding: 13px 16px; font-weight: 600; text-align: center">{{ p.dossierCta }}</a>
+<span style="font-size: 13px; color: #5E5E5E; text-align: center">Exemple : le dossier de Collette</span>
 <a href="#dossier" style="color: #111111; text-align: center; font-size: 14px; padding: 8px">Parler à un intervenant de la Ligne Rouge</a>
 </div>
 </aside>
@@ -327,7 +328,7 @@ class Component extends DCLogic {
         alertText: 'Revue par notre équipe. Le dossier de preuve est prêt. Votre personne de confiance a été prévenue.', alertCta: 'Voir le dossier',
         kpis: [['Commentaires lus', '31 406', 'Instagram et Facebook', '#111111'], ['Cœurs verts', '1 240', 'Mis en avant', 'heart'], ['Avec ligne rouge', '162', 'Masqués de votre fil', '#C8102E'], ['Menaces (niveaux 4–5)', '9', 'Toutes revues par l’équipe', '#8E0E19'], ['Comptes récidivistes', '6', '3 messages ou plus', '#111111'], ['Harceleurs calmés', '14', 22, 'calm']],
         counts: [89, 41, 23, 7, 2],
-        repeaters: [['@gilles.qc.1974', '14 messages · niveau 3', [['misogynie', 12], ['apparence', 5]]], ['@orage_noir_77', '4 messages · niveau 5', [['misogynie', 3], ['mepris', 2]]], ['@meteo_mensonge', '6 messages · niveau 4', [['mepris', 6]]]],
+        repeaters: [['@gilles.qc.1974', '14 messages · niveau 3', [['misogynie', 12], ['apparence', 5]]], ['@orage_noir_77', '5 messages · niveau 5', [['misogynie', 3], ['mepris', 2]]], ['@meteo_mensonge', '6 messages · niveau 4', [['mepris', 6]]]],
         cats: { misogynie: 71, mepris: 64, apparence: 38 },
         tags: [[], [], [], ['misogynie'], ['apparence', 'mepris'], ['mepris'], []],
         dossierTitle: 'Dossier de preuve', dossierText: '9 messages de niveau 4 et 5, horodatés, avec captures, liens et identifiants des comptes. Prêt à remettre à la police ou à un avocat.', dossierCta: 'Exporter le dossier (PDF)',
