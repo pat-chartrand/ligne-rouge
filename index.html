@@ -7,6 +7,15 @@
 <meta name="description" content="Ligne Rouge, organisme à but non lucratif : l’IA lit et classe la haine reçue sur les réseaux sociaux, de une à cinq lignes rouges.">
 <meta property="og:title" content="Ligne Rouge — accueil">
 <meta property="og:description" content="Ligne Rouge, organisme à but non lucratif : l’IA lit et classe la haine reçue sur les réseaux sociaux, de une à cinq lignes rouges.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_CA">
+<meta property="og:site_name" content="La Ligne Rouge">
+<meta property="og:url" content="http://ligne-rouge.ca/">
+<meta property="og:image" content="http://ligne-rouge.ca/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Une personne seule face à une foule en colère, séparées par une ligne rouge. Entre ce qu’on pense et ce qu’on écrit, il y a une ligne.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -319,7 +328,37 @@ a{color:#C8102E}a:hover{color:#8A0B20}
 <h2 style="margin: 0 0 14px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: clamp(32px, 4vw, 54px); line-height: 1.08; letter-spacing: -0.02em">Devenez l'une des premières voix de la Ligne Rouge.</h2>
 <p style="margin: 0; font-size: 19px; line-height: 1.55; color: #FFE6E9; max-width: 640px">Nous cherchons des personnalités publiques pour tester la plateforme, façonner l'échelle et porter le projet auprès des réseaux sociaux et des pouvoirs publics.</p>
 </div>
-<a href="connexion.html" style="background: #FFFFFF; color: #C8102E; text-decoration: none; padding: 16px 26px; font-weight: 700; font-size: 17px">Rejoindre le projet pilote</a>
+<a href="#rejoindre" style="background: #FFFFFF; color: #C8102E; text-decoration: none; padding: 16px 26px; font-weight: 700; font-size: 17px; border-radius: 8px">Rejoindre le projet pilote</a>
+</div>
+</section>
+
+<section id="rejoindre" aria-labelledby="rejoindre-titre" style="max-width: 1376px; margin: 0 auto; padding: 88px 32px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+<div style="flex: 1 1 360px; min-width: 0">
+<p style="margin: 0 0 14px; font-size: 14px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #C8102E">Projet pilote</p>
+<h2 id="rejoindre-titre" style="margin: 0 0 16px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.08; letter-spacing: -0.02em">Rejoindre le projet pilote</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #2B2B2B">Personnalité publique, organisme, chercheuse ou chercheur : dites-nous qui vous êtes et ce que vous vivez en ligne. Nous vous recontacterons pour la suite.</p>
+</div>
+<div style="flex: 999 1 520px; min-width: 0; border: 1px solid #111111; border-radius: 12px; padding: 28px">
+<sc-if value="{{ joinOpen }}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="j-nom" style="font-size: 14px; font-weight: 700">Nom</label><input id="j-nom" type="text" autocomplete="name" style="font: inherit; font-size: 16px; min-height: 48px; padding: 0 14px; border: 1px solid #111111; border-radius: 8px; background: #FFFFFF; color: #111111; width: 100%; box-sizing: border-box"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="j-courriel" style="font-size: 14px; font-weight: 700">Courriel</label><input id="j-courriel" type="email" autocomplete="email" style="font: inherit; font-size: 16px; min-height: 48px; padding: 0 14px; border: 1px solid #111111; border-radius: 8px; background: #FFFFFF; color: #111111; width: 100%; box-sizing: border-box"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="j-profil" style="font-size: 14px; font-weight: 700">Vous êtes</label><select id="j-profil" style="font: inherit; font-size: 16px; min-height: 48px; padding: 0 14px; border: 1px solid #111111; border-radius: 8px; background: #FFFFFF; color: #111111; width: 100%; box-sizing: border-box"><option>Personnalité publique</option><option>Organisme ou entreprise</option><option>Chercheuse ou chercheur</option><option>Parent ou milieu scolaire</option><option>Autre</option></select></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="j-reseaux" style="font-size: 14px; font-weight: 700">Vos réseaux (facultatif)</label><input id="j-reseaux" type="text" style="font: inherit; font-size: 16px; min-height: 48px; padding: 0 14px; border: 1px solid #111111; border-radius: 8px; background: #FFFFFF; color: #111111; width: 100%; box-sizing: border-box"></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; margin-top: 16px"><label for="j-message" style="font-size: 14px; font-weight: 700">Votre message</label><textarea id="j-message" rows="4" style="font: inherit; font-size: 16px; padding: 12px 14px; border: 1px solid #111111; border-radius: 8px; resize: vertical"></textarea></div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 20px">
+<button type="button" class="rl-btn" onClick="{{ joinSend }}" style="min-height: 48px; padding: 0 22px; border: 0; background: #C8102E; color: #FFFFFF; font-weight: 700; font-size: 16px; border-radius: 8px">Envoyer</button>
+<span style="font-size: 13px; color: #5E5E5E">Les inscriptions ouvrent bientôt. Pour l’instant, rien n’est envoyé.</span>
+</div>
+</sc-if>
+<sc-if value="{{ joinDone }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 26px">Merci de votre intérêt.</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #2B2B2B">Les inscriptions au projet pilote ouvrent très bientôt. Ce formulaire est encore une maquette : votre message n’a pas été envoyé.</p>
+<button type="button" onClick="{{ joinReset }}" style="align-self: flex-start; min-height: 44px; padding: 0 16px; border: 1px solid #111111; background: #FFFFFF; color: #111111; font-weight: 600; border-radius: 8px">Revenir au formulaire</button>
+</div>
+</sc-if>
 </div>
 </section>
 
@@ -340,7 +379,7 @@ class Component extends DCLogic {
   }
   constructor(props) {
     super(props);
-    this.state = { love: 'idle', variant: 0, sentCount: 0 };
+    this.state = { love: 'idle', variant: 0, sentCount: 0, joined: false };
   }
   renderVals() {
     var self = this;
@@ -358,6 +397,9 @@ class Component extends DCLogic {
     var st = this.state;
     var fmt = function (n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); };
     return {
+      joinOpen: !st.joined, joinDone: !!st.joined,
+      joinSend: function () { self.setState({ joined: true }); },
+      joinReset: function () { self.setState({ joined: false }); },
       loveIdle: st.love === 'idle', loveOpen: st.love === 'open', loveSent: st.love === 'sent',
       suggestion: sugg[st.variant % sugg.length],
       calmed: fmt(1284 + st.sentCount), answered: fmt(2017 + st.sentCount),

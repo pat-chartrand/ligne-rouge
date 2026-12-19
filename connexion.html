@@ -7,6 +7,15 @@
 <meta name="description" content="Connectez vos comptes de réseaux sociaux à Ligne Rouge.">
 <meta property="og:title" content="Ligne Rouge — connecter ses comptes">
 <meta property="og:description" content="Connectez vos comptes de réseaux sociaux à Ligne Rouge.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_CA">
+<meta property="og:site_name" content="La Ligne Rouge">
+<meta property="og:url" content="http://ligne-rouge.ca/connexion.html">
+<meta property="og:image" content="http://ligne-rouge.ca/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Une personne seule face à une foule en colère, séparées par une ligne rouge. Entre ce qu’on pense et ce qu’on écrit, il y a une ligne.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -22,6 +31,7 @@ button{font:inherit;cursor:pointer}
 <template id="dc">
 
 <div style="font-family: Inter, system-ui, sans-serif; color: #111111; background: #FFFFFF; min-height: 100vh">
+<div role="note" style="background: #111111; color: #FFFFFF; font-size: 13px; padding: 8px 20px; text-align: center">Maquette de démonstration · aucun compte n’est réellement associé · rien n’est enregistré ni envoyé</div>
 
 <header style="border-bottom: 1px solid #D9D9D9">
 <div style="max-width: 1200px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
@@ -51,6 +61,46 @@ button{font:inherit;cursor:pointer}
 </div>
 </sc-for>
 </div>
+
+<section aria-labelledby="vague-titre" style="margin-top: 28px; border: 1px solid #111111; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; gap: 16px; align-items: flex-start; justify-content: space-between">
+<div><h2 id="vague-titre" style="margin: 0 0 6px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 22px">Alertes de vague</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #2B2B2B">Soyez prévenu dès qu’une vague de messages haineux commence, avec la publication qui l’a déclenchée.</p></div>
+<button type="button" role="switch" aria-checked="{{ wave.checked }}" aria-label="Alertes de vague" onClick="{{ wave.toggle }}" style="flex-shrink: 0; min-width: 72px; min-height: 44px; border: 1px solid #111111; background: {{ wave.bg }}; color: {{ wave.color }}; font-weight: 700; font-size: 13px; border-radius: 8px">{{ wave.state }}</button>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+<label for="c-seuil" style="font-size: 14px; font-weight: 700">M’avertir quand c’est</label>
+<select id="c-seuil" value="{{ waveLevel }}" onChange="{{ pickWave }}" style="font: inherit; font-size: 15px; min-height: 44px; padding: 0 12px; border: 1px solid #111111; border-radius: 8px; background: #FFFFFF; color: #111111"><option value="3">3 fois plus que d’habitude</option><option value="5">5 fois plus que d’habitude</option><option value="10">10 fois plus que d’habitude</option></select>
+</div>
+</section>
+
+<section id="equipe" aria-labelledby="equipe-titre" style="margin-top: 28px; border: 1px solid #111111; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div><h2 id="equipe-titre" style="margin: 0 0 6px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 22px">Votre équipe</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #2B2B2B">Une recherchiste, une attachée de presse ou un gérant peut consulter le tableau de bord à votre place. Vous choisissez ce que chaque personne voit.</p></div>
+<sc-for list="{{ team }}" as="tm" hint-placeholder-count="1">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; border-top: 1px solid #D9D9D9; padding-top: 12px">
+<div><div style="font-weight: 700; font-size: 15px">{{ tm.name }}</div><div style="font-size: 14px; color: #5E5E5E">{{ tm.role }}</div></div>
+<button type="button" onClick="{{ tm.remove }}" style="min-height: 44px; padding: 0 14px; border: 1px solid #D9D9D9; background: #FFFFFF; color: #111111; font-weight: 600; font-size: 14px; border-radius: 8px">Retirer l’accès</button>
+</div>
+</sc-for>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; border-top: 1px solid #D9D9D9; padding-top: 14px">
+<div style="flex: 2 1 200px; display: flex; flex-direction: column; gap: 6px"><label for="c-membre" style="font-size: 14px; font-weight: 700">Nom ou courriel</label><input id="c-membre" type="text" style="font: inherit; font-size: 15px; min-height: 44px; padding: 0 12px; border: 1px solid #111111; border-radius: 8px"></div>
+<div style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 6px"><label for="c-role" style="font-size: 14px; font-weight: 700">Accès</label><select id="c-role" style="font: inherit; font-size: 15px; min-height: 44px; padding: 0 12px; border: 1px solid #111111; border-radius: 8px; background: #FFFFFF"><option>Lecture seule</option><option>Gestion complète</option><option>Menaces graves seulement</option></select></div>
+<button type="button" onClick="{{ invite }}" style="min-height: 44px; padding: 0 18px; border: 1px solid #111111; background: #111111; color: #FFFFFF; font-weight: 700; font-size: 15px; border-radius: 8px">Inviter</button>
+</div>
+</section>
+
+<section aria-labelledby="pause-titre" style="margin-top: 28px; border: 1px solid #111111; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; gap: 16px; align-items: flex-start; justify-content: space-between">
+<div><h2 id="pause-titre" style="margin: 0 0 6px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 22px">Mode pause</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #2B2B2B">Pendant une période difficile, tout est masqué et plus rien ne vous dérange. La Ligne Rouge continue de veiller, et votre personne de confiance reste prévenue des menaces graves.</p></div>
+<button type="button" role="switch" aria-checked="{{ pause.checked }}" aria-label="Mode pause" onClick="{{ pause.toggle }}" style="flex-shrink: 0; min-width: 72px; min-height: 44px; border: 1px solid #111111; background: {{ pause.bg }}; color: {{ pause.color }}; font-weight: 700; font-size: 13px; border-radius: 8px">{{ pause.state }}</button>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+<label for="c-duree" style="font-size: 14px; font-weight: 700">Durée</label>
+<select id="c-duree" style="font: inherit; font-size: 15px; min-height: 44px; padding: 0 12px; border: 1px solid #111111; border-radius: 8px; background: #FFFFFF; color: #111111"><option>24 heures</option><option selected>3 jours</option><option>1 semaine</option><option>Jusqu’à ce que je la désactive</option></select>
+</div>
+</section>
 </div>
 
 <aside style="flex: 1 1 360px; min-width: 0; background: #FFFFFF; color: #111111; border: 1px solid #111111; padding: 28px; display: flex; flex-direction: column; gap: 22px; border-radius: 12px">
@@ -96,7 +146,7 @@ button{font:inherit;cursor:pointer}
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { on: { instagram: true, facebook: true, x: false, tiktok: false, youtube: false }, threshold: 1, hearts: { top: true, digest: true } };
+    this.state = { on: { instagram: true, facebook: true, x: false, tiktok: false, youtube: false }, threshold: 1, hearts: { top: true, digest: true }, wave: true, waveLevel: '5', pause: false, team: [['Julie Tremblay', 'Recherchiste · lecture seule']] };
   }
   renderVals() {
     var self = this;
@@ -149,7 +199,18 @@ class Component extends DCLogic {
       return Object.assign({}, o, { checked: on ? 'true' : 'false', state: on ? 'Actif' : 'Inactif', bg: on ? '#1E7A46' : '#FFFFFF', color: on ? '#FFFFFF' : '#1E7A46',
         toggle: function () { var n = Object.assign({}, self.state.hearts); n[o.id] = !n[o.id]; self.setState({ hearts: n }); } });
     });
+    var sw = function (on, key) { return { checked: on ? 'true' : 'false', state: on ? 'Actif' : 'Inactif', bg: on ? '#111111' : '#FFFFFF', color: on ? '#FFFFFF' : '#111111', toggle: function () { var n = {}; n[key] = !self.state[key]; self.setState(n); } }; };
+    var team = this.state.team.map(function (m, i) { return { name: m[0], role: m[1], remove: function () { var t = self.state.team.slice(); t.splice(i, 1); self.setState({ team: t }); } }; });
     return {
+      wave: sw(this.state.wave, 'wave'), pause: sw(this.state.pause, 'pause'), waveLevel: this.state.waveLevel,
+      pickWave: function (e) { self.state.waveLevel = e.target.value; },
+      team: team,
+      invite: function () {
+        var n = document.getElementById('c-membre'), r = document.getElementById('c-role');
+        var name = n && n.value.trim();
+        if (!name) { if (n) n.focus(); return; }
+        self.setState({ team: self.state.team.concat([[name, 'Invitation envoyée · ' + (r ? r.value.toLowerCase() : 'lecture seule')]]) });
+      },
       heartOpts: heartOpts,
       platforms: platforms,
       thresholds: thresholds,
