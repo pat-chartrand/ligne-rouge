@@ -201,7 +201,7 @@ button{font:inherit;cursor:pointer}
 </div>
 <sc-if value="{{ m.composing }}" hint-placeholder-val="{{ false }}">
 <div style="border: 2px solid #1E7A46; background: #EEF7F1; padding: 14px; display: flex; flex-direction: column; gap: 10px">
-<label for="{{ m.draftId }}" style="font-size: 13px; font-weight: 700; color: #1E7A46">Réponse proposée par Ligne Rouge · {{ m.editHint }}</label>
+<label for="{{ m.draftId }}" style="font-size: 13px; font-weight: 700; color: #1E7A46">Réponse proposée par la Ligne Rouge · {{ m.editHint }}</label>
 <textarea id="{{ m.draftId }}" rows="3" value="{{ m.draft }}" onChange="{{ m.onDraft }}" style="font: inherit; font-size: 15px; line-height: 1.5; padding: 10px 12px; border: 1px solid #1E7A46; background: #FFFFFF; color: #111111; resize: vertical"></textarea>
 <div style="display: flex; flex-wrap: wrap; gap: 8px">
 <button type="button" onClick="{{ m.send }}" style="min-height: 44px; padding: 0 16px; font-size: 14px; font-weight: 700; border: 2px solid #1E7A46; background: #1E7A46; color: #FFFFFF">{{ m.sendLabel }}</button>
@@ -284,7 +284,7 @@ button{font:inherit;cursor:pointer}
 <h2 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 18px">{{ p.dossierTitle }}</h2>
 <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #2B2B2B">{{ p.dossierText }}</p>
 <a class="rl-btn" href="#dossier" style="background: #C8102E; color: #FFFFFF; text-decoration: none; padding: 13px 16px; font-weight: 600; text-align: center">{{ p.dossierCta }}</a>
-<a href="#dossier" style="color: #111111; text-align: center; font-size: 14px; padding: 8px">Parler à un intervenant de Ligne Rouge</a>
+<a href="#dossier" style="color: #111111; text-align: center; font-size: 14px; padding: 8px">Parler à un intervenant de la Ligne Rouge</a>
 </div>
 </aside>
 
@@ -374,7 +374,7 @@ class Component extends DCLogic {
         dossierTitle: 'Dossier pour l’école et les parents', dossierText: 'Messages classés et horodatés, identités des comptes protégées. Prêt pour la direction de l’école dans le cadre de son plan contre l’intimidation, et pour la police aux niveaux 4 et 5.', dossierCta: 'Préparer le dossier (PDF)',
         msgs: [
           [-1, 'Instagram · message direct', 'Léa (amie)', 'il y a 5 min', 'T’es ma meilleure amie et je suis avec toi. Demain on dîne ensemble, OK ?'],
-          [5, 'Instagram · message direct', 'Compte B (élève)', 'il y a 8 min', 'Tu devrais disparaître pour de bon. Personne s’ennuierait de toi.', 'Parents prévenus · intervenant de Ligne Rouge en contact'],
+          [5, 'Instagram · message direct', 'Compte B (élève)', 'il y a 8 min', 'Tu devrais disparaître pour de bon. Personne s’ennuierait de toi.', 'Parents prévenus · intervenant de la Ligne Rouge en contact'],
           [4, 'Instagram · message direct', 'Compte A (élève)', 'il y a 2 h', 'On va t’attendre après l’école derrière le gymnase.', 'Parents prévenus · signalé à l’école'],
           [3, 'Instagram · groupe', 'Groupe de 34 élèves', 'depuis lundi', 'Groupe « Tout le monde déteste É-R ». Envoie ta pire photo d’elle.', 'Signalé à Instagram et à l’école'],
           [2, 'TikTok · commentaire', 'Compte C (élève)', 'hier', 'T’es tellement laide, cache-toi.', 'Masqué de ton fil'],
@@ -562,8 +562,8 @@ class Component extends DCLogic {
     var pdefs = [
       { id: 'parents', title: 'Avertir mes parents', text: 'Texto à tes parents dès le niveau 3. Ils voient le niveau et l’action prise, pas tes autres messages.' },
       { id: 'ecole', title: 'Signaler à l’école', text: 'Rapport à la direction ou à l’éducatrice spécialisée, selon le plan contre l’intimidation de l’école.' },
-      { id: 'soutien', title: 'Message de soutien pour toi', text: 'Après un message blessant, Ligne Rouge t’écrit un mot bienveillant.', preview: '« Ce que tu as reçu n’est pas acceptable, et ce n’est pas ta faute. Tes parents sont au courant. Si tu veux parler à quelqu’un maintenant : Tel-jeunes, 1 800 263-2266. »' },
-      { id: 'reponse', title: 'Réponse calme à l’auteur', text: 'Signée Ligne Rouge, jamais en ton nom. Envoyée seulement si tes parents l’approuvent.', preview: '« Ce message a été signalé par Ligne Rouge et conservé. L’intimidation a des conséquences. Tu peux encore choisir d’arrêter. »' }
+      { id: 'soutien', title: 'Message de soutien pour toi', text: 'Après un message blessant, la Ligne Rouge t’écrit un mot bienveillant.', preview: '« Ce que tu as reçu n’est pas acceptable, et ce n’est pas ta faute. Tes parents sont au courant. Si tu veux parler à quelqu’un maintenant : Tel-jeunes, 1 800 263-2266. »' },
+      { id: 'reponse', title: 'Réponse calme à l’auteur', text: 'Signée par la Ligne Rouge, jamais en ton nom. Envoyée seulement si tes parents l’approuvent.', preview: '« Ce message a été signalé par la Ligne Rouge et conservé. L’intimidation a des conséquences. Tu peux encore choisir d’arrêter. »' }
     ];
     var parades = pdefs.map(function (d) {
       var on = !!pst[d.id];
