@@ -351,7 +351,7 @@ button{font:inherit;cursor:pointer}
 <h2 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 18px">{{ p.dossierTitle }}</h2>
 <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #2B2B2B">{{ p.dossierText }}</p>
 <a class="rl-btn" href="dossier.html" style="background: #C8102E; color: #FFFFFF; text-decoration: none; padding: 13px 16px; font-weight: 600; text-align: center; border-radius: 8px">{{ p.dossierCta }}</a>
-<span style="font-size: 13px; color: #5E5E5E; text-align: center">Exemple : le dossier de Collette</span>
+<span style="font-size: 13px; color: #5E5E5E; text-align: center">Exemple : le dossier de Nicole</span>
 <a href="#dossier" style="color: #111111; text-align: center; font-size: 14px; padding: 8px">Parler à un intervenant de la Ligne Rouge</a>
 </div>
 </aside>
@@ -373,9 +373,9 @@ class Component extends DCLogic {
   data() {
     return {
       collette: {
-        short: 'Collette', tag: 'Présentatrice météo', name: 'Collette', role: 'Présentatrice météo', platforms: 'Instagram, Facebook connectés',
-        greeting: 'Bonjour Collette', teen: false,
-        waveTime: '7 h 52', waveText: 'Votre prévision de verglas de 7 h 40 déclenche une vague : 38 messages avec ligne rouge en 2 heures, six fois plus que d’habitude. Ils sont déjà masqués.', waveVals: [3, 2, 4, 3, 2, 3, 4, 3, 5, 14, 22, 16], team: [['Julie Tremblay', 'recherchiste, lecture seule']], pauseTitle: 'Mode pause activé, Collette.', pauseText: 'Prenez le temps qu’il vous faut. Plus rien ne s’affiche ici, et aucune notification ne vous dérange.', pauseLine1: 'La Ligne Rouge continue de tout lire et de tout classer pour vous.', pauseLine2: 'En cas de menace grave, votre personne de confiance est prévenue.',
+        short: 'Nicole', tag: 'Présentatrice météo', name: 'Nicole', role: 'Présentatrice météo', platforms: 'Instagram, Facebook connectés',
+        greeting: 'Bonjour Nicole', teen: false,
+        waveTime: '7 h 52', waveText: 'Votre prévision de verglas de 7 h 40 déclenche une vague : 38 messages avec ligne rouge en 2 heures, six fois plus que d’habitude. Ils sont déjà masqués.', waveVals: [3, 2, 4, 3, 2, 3, 4, 3, 5, 14, 22, 16], team: [['Julie Tremblay', 'recherchiste, lecture seule']], pauseTitle: 'Mode pause activé, Nicole.', pauseText: 'Prenez le temps qu’il vous faut. Plus rien ne s’affiche ici, et aucune notification ne vous dérange.', pauseLine1: 'La Ligne Rouge continue de tout lire et de tout classer pour vous.', pauseLine2: 'En cas de menace grave, votre personne de confiance est prévenue.',
         trend: { seed: 3, hb: 10, gb: 150, ev: [[13, 'neg', 'Annonce de la « tempête du siècle »', 160, 1.6], [16, 'pos', 'La tempête frappe comme prévu : les remerciements affluent', 420, 2], [24, 'neg', 'Prévision de pluie verglaçante pour le week-end', 45, 1.3]] }, hearts: '1 240', ratio: 'près de huit messages vous remercient',
         alertTitle: 'Nouvelle menace de niveau 5, il y a 12 minutes',
         alertText: 'Revue par notre équipe. Le dossier de preuve est prêt. Votre personne de confiance a été prévenue.', alertCta: 'Voir le dossier',
@@ -386,7 +386,7 @@ class Component extends DCLogic {
         tags: [[], [], [], ['misogynie'], ['apparence', 'mepris'], ['mepris'], []],
         dossierTitle: 'Dossier de preuve', dossierText: '9 messages de niveau 4 et 5, horodatés, avec captures, liens et identifiants des comptes. Prêt à remettre à la police ou à un avocat.', dossierCta: 'Exporter le dossier (PDF)',
         msgs: [
-          [-1, 'Instagram · commentaire', '@jardin_de_suzanne', 'il y a 20 min', 'Merci Collette ! Grâce à vous, j’ai rentré mes tomates juste avant l’orage.'],
+          [-1, 'Instagram · commentaire', '@jardin_de_suzanne', 'il y a 20 min', 'Merci Nicole ! Grâce à vous, j’ai rentré mes tomates juste avant l’orage.'],
           [5, 'Instagram · message direct', '@orage_noir_77', 'il y a 12 min', 'Annonce encore de la pluie samedi et je t’attends à la sortie de la station. Tu rentreras pas chez vous.', 'Confirmé par l’équipe · ajouté au dossier'],
           [4, 'Facebook · commentaire', '@meteo_mensonge', 'il y a 2 h', 'On sait que tu prends le métro à Longueuil tous les matins. Fais attention à toi.', 'En revue par l’équipe'],
           [3, 'Instagram · commentaire', '@gilles.qc.1974', 'il y a 5 h', 'Encore une femme qui devrait rester à la maison au lieu de gâcher nos fins de semaine. Je vais commenter chacune de tes vidéos.', '14e message de ce compte · signalé à Instagram'],
