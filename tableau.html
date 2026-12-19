@@ -73,7 +73,7 @@ button{font:inherit;cursor:pointer}
 </div>
 
 <sc-if value="{{ paused }}" hint-placeholder-val="{{ false }}">
-<section aria-labelledby="pause-titre" style="border: 1px solid #111111; border-radius: 12px; padding: 48px 40px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; background: #F7F7F5">
+<section aria-labelledby="pause-titre" style="border: 1px solid #D6D6D6; border-radius: 12px; padding: 48px 40px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; background: #F7F7F5">
 <svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M10 9v6 M14 9v6"></path></svg>
 <h1 id="pause-titre" style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 34px; letter-spacing: -0.02em">{{ p.pauseTitle }}</h1>
 <p style="margin: 0; font-size: 18px; line-height: 1.6; color: #2B2B2B; max-width: 640px">{{ p.pauseText }}</p>
@@ -128,7 +128,7 @@ button{font:inherit;cursor:pointer}
 </sc-for>
 </div>
 
-<section id="tendance" aria-labelledby="tendance-titre" style="border: 1px solid #111111; padding: 22px 24px; display: flex; flex-direction: column; gap: 14px">
+<section id="tendance" aria-labelledby="tendance-titre" style="border: 1px solid #D6D6D6; border-radius: 12px; padding: 22px 24px; display: flex; flex-direction: column; gap: 14px">
 <div style="display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; justify-content: space-between">
 <h2 id="tendance-titre" style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 22px">Tendance sur 30 jours</h2>
 <span style="font-size: 14px; color: #5E5E5E">Chaque vague est reliée à l’événement qui l’a déclenchée</span>
@@ -167,7 +167,7 @@ button{font:inherit;cursor:pointer}
 <span aria-hidden="true" style="position: absolute; top: 0; left: {{ bd.left }}; transform: translateX(-50%); width: 22px; height: 22px; background: {{ bd.color }}; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; pointer-events: none; border-radius: 6px">{{ bd.n }}</span>
 </sc-for>
 <sc-if value="{{ chart.hasTip }}" hint-placeholder-val="{{ false }}">
-<div role="status" style="position: absolute; top: 14%; left: {{ chart.tipLeft }}; transform: translateX({{ chart.tipShift }}); background: #FFFFFF; border: 1px solid #111111; padding: 10px 12px; font-size: 13px; line-height: 1.45; min-width: 180px; max-width: 260px; pointer-events: none; border-radius: 12px">
+<div role="status" style="position: absolute; top: 14%; left: {{ chart.tipLeft }}; transform: translateX({{ chart.tipShift }}); background: #FFFFFF; border: 1px solid #D6D6D6; padding: 10px 12px; font-size: 13px; line-height: 1.45; min-width: 180px; max-width: 260px; pointer-events: none; border-radius: 12px">
 <div style="font-weight: 700">{{ chart.tipDate }}</div>
 <div style="display: flex; justify-content: space-between; gap: 12px"><span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 3px; background: #C8102E"></span>Ligne rouge</span><span style="font-weight: 700">{{ chart.tipH }}</span></div>
 <div style="display: flex; justify-content: space-between; gap: 12px"><span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 3px; background: #1E7A46"></span>Cœurs verts</span><span style="font-weight: 700">{{ chart.tipG }}</span></div>
@@ -297,7 +297,7 @@ button{font:inherit;cursor:pointer}
 </div>
 
 <sc-if value="{{ p.teen }}" hint-placeholder-val="{{ false }}">
-<div style="border: 1px solid #111111; padding: 20px; display: flex; flex-direction: column; gap: 14px; border-radius: 12px">
+<div style="border: 1px solid #D6D6D6; padding: 20px; display: flex; flex-direction: column; gap: 14px; border-radius: 12px">
 <div>
 <h2 style="margin: 0 0 4px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 20px">Parades</h2>
 <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #5E5E5E">Choisies avec Émilie-Rose et ses parents. Elle est avertie de chaque action.</p>
@@ -319,7 +319,7 @@ button{font:inherit;cursor:pointer}
 </div>
 </sc-if>
 
-<div style="border: 1px solid #111111; padding: 20px; border-radius: 12px">
+<div style="border: 1px solid #D6D6D6; padding: 20px; border-radius: 12px">
 <h2 style="margin: 0 0 16px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 18px">Répartition</h2>
 <div style="display: flex; flex-direction: column; gap: 12px">
 <sc-for list="{{ dist }}" as="d" hint-placeholder-count="6">
@@ -332,7 +332,7 @@ button{font:inherit;cursor:pointer}
 </div>
 </div>
 
-<div id="recidivistes" style="border: 1px solid #111111; padding: 20px; border-radius: 12px">
+<div id="recidivistes" style="border: 1px solid #D6D6D6; padding: 20px; border-radius: 12px">
 <h2 style="margin: 0 0 14px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 18px">Comptes récidivistes</h2>
 <sc-for list="{{ p.repeaters }}" as="r" hint-placeholder-count="3">
 <div style="padding: 10px 0; border-top: 1px solid #F2F2F2; font-size: 14px; display: flex; flex-direction: column; gap: 6px">
@@ -515,7 +515,7 @@ class Component extends DCLogic {
           var total = k[2] + sentCount;
           return { label: k[0], value: k[1], sub: 'sur ' + total + (pid === 'ado' ? ' réponses avec bienveillance' : ' réponses avec amour'), color: GREEN, border: GREEN, bg: '#FFFFFF' };
         }
-        return { label: k[0], value: k[1], sub: k[2], color: h ? GREEN : k[3], border: h ? GREEN : '#111111', bg: h ? '#EEF7F1' : '#FFFFFF' };
+        return { label: k[0], value: k[1], sub: k[2], color: h ? GREEN : k[3], border: h ? GREEN : '#D6D6D6', bg: h ? '#EEF7F1' : '#FFFFFF' };
       }),
       team: src.team.map(function (x) { return { name: x[0], role: x[1] }; }),
       wavePath: (function (v) { var mx = Math.max.apply(null, v); return v.map(function (y, i) { return (i ? 'L' : 'M') + (i * 200 / (v.length - 1)).toFixed(1) + ' ' + (50 - y / mx * 44).toFixed(1); }).join(' '); })(src.waveVals),

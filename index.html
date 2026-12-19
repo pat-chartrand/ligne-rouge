@@ -170,7 +170,7 @@ a{color:#C8102E}a:hover{color:#8A0B20}
 <h2 style="margin: 0 0 40px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.08; letter-spacing: -0.02em; max-width: 820px">La haine change de visage. La ligne, elle, reste la même.</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
 <sc-for list="{{ cases }}" as="c" hint-placeholder-count="4">
-<div style="border: 1px solid #111111; padding: 24px; display: flex; flex-direction: column; gap: 10px; border-radius: 12px">
+<div style="border: 1px solid #D6D6D6; padding: 24px; display: flex; flex-direction: column; gap: 10px; border-radius: 12px">
 <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #C8102E">{{ c.role }}</div>
 <h3 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -0.01em">{{ c.name }}</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #2B2B2B; flex: 1">{{ c.text }}</p>
@@ -243,7 +243,7 @@ a{color:#C8102E}a:hover{color:#8A0B20}
 <h2 style="margin: 0 0 48px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: clamp(32px, 4vw, 52px); line-height: 1.08; letter-spacing: -0.02em">Quatre étapes. Aucune à lire vous-même.</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
 <sc-for list="{{ steps }}" as="s" hint-placeholder-count="4">
-<div style="border: 1px solid #111111; padding: 28px; display: flex; flex-direction: column; gap: 12px; border-radius: 12px">
+<div style="border: 1px solid #D6D6D6; padding: 28px; display: flex; flex-direction: column; gap: 12px; border-radius: 12px">
 <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 40px; color: #C8102E; line-height: 1">{{ s.n }}</span>
 <h3 style="margin: 0; font-size: 21px; font-weight: 700">{{ s.title }}</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #2B2B2B">{{ s.text }}</p>
@@ -271,7 +271,7 @@ a{color:#C8102E}a:hover{color:#8A0B20}
 <p style="margin: 14px 0 0; font-size: 13px; color: #5E5E5E">Calmé : aucun nouveau message avec ligne rouge dans les 30 jours suivant la réponse. Chiffres de démonstration.</p>
 </div>
 
-<div style="flex: 1 1 440px; min-width: 0; background: #FFFFFF; border: 1px solid #111111; padding: 24px; display: flex; flex-direction: column; gap: 14px; border-radius: 12px">
+<div style="flex: 1 1 440px; min-width: 0; background: #FFFFFF; border: 1px solid #D6D6D6; padding: 24px; display: flex; flex-direction: column; gap: 14px; border-radius: 12px">
 <div style="display: flex; gap: 16px">
 <span aria-hidden="true" style="display: flex; gap: 3px; flex-shrink: 0; padding-top: 2px"><span style="width: 6px; height: 34px; background: #C8102E"></span><span style="width: 6px; height: 34px; background: #C8102E"></span><span style="width: 6px; height: 34px; background: #E4E4E4"></span><span style="width: 6px; height: 34px; background: #E4E4E4"></span><span style="width: 6px; height: 34px; background: #E4E4E4"></span></span>
 <div style="min-width: 0">
@@ -338,7 +338,7 @@ a{color:#C8102E}a:hover{color:#8A0B20}
 <h2 id="rejoindre-titre" style="margin: 0 0 16px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.08; letter-spacing: -0.02em">Rejoindre le projet pilote</h2>
 <p style="margin: 0; font-size: 18px; line-height: 1.6; color: #2B2B2B">Personnalité publique, organisme, chercheuse ou chercheur : dites-nous qui vous êtes et ce que vous vivez en ligne. Nous vous recontacterons pour la suite.</p>
 </div>
-<div style="flex: 999 1 520px; min-width: 0; border: 1px solid #111111; border-radius: 12px; padding: 28px">
+<div style="flex: 999 1 520px; min-width: 0; border: 1px solid #D6D6D6; border-radius: 12px; padding: 28px">
 <sc-if value="{{ joinOpen }}" hint-placeholder-val="{{ true }}">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
 <div style="display: flex; flex-direction: column; gap: 6px"><label for="j-nom" style="font-size: 14px; font-weight: 700">Nom</label><input id="j-nom" type="text" autocomplete="name" style="font: inherit; font-size: 16px; min-height: 48px; padding: 0 14px; border: 1px solid #111111; border-radius: 8px; background: #FFFFFF; color: #111111; width: 100%; box-sizing: border-box"></div>
