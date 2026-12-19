@@ -16,7 +16,7 @@ a{color:#C8102E}a:hover{color:#8A0B20}
 button{font:inherit;cursor:pointer}
 .t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%;font-size:13px}
 .t th,.t td{padding:10px 10px;border-bottom:1px solid #D9D9D9;text-align:left;vertical-align:top}
-.t thead th{border-bottom:2px solid #111111;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:0.06em}
+.t thead th{border-bottom:1px solid #111111;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:0.06em}
 @media print{body{background:#FFFFFF}.rl-noprint{display:none !important}.rl-sheet{box-shadow:none !important;margin:0 !important;border:0 !important}}
 </style>
 </head>
@@ -24,23 +24,23 @@ button{font:inherit;cursor:pointer}
 <div id="app"></div>
 <template id="dc">
 
-<div style="font-family: Inter, system-ui, sans-serif; color: #111111; background: #F2F2F2; min-height: 100vh; padding: 0 0 64px">
+<div style="font-family: Inter, system-ui, sans-serif; color: #111111; background: #F2F2F2; min-height: 100vh; padding: 0 0 64px; border-radius: 12px">
 
 <div class="rl-noprint" style="background: #FFFFFF; border-bottom: 1px solid #D9D9D9">
 <div style="max-width: 1000px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between">
 <a href="tableau.html" style="color: #111111; font-weight: 600; text-decoration: none; min-height: 44px; display: flex; align-items: center">← Retour au tableau de bord</a>
 <div style="display: flex; flex-wrap: wrap; gap: 8px">
-<button type="button" onClick="{{ print }}" style="min-height: 44px; padding: 0 18px; border: 2px solid #C8102E; background: #C8102E; color: #FFFFFF; font-weight: 700; font-size: 15px">Imprimer ou enregistrer en PDF</button>
-<a href="index.html" style="min-height: 44px; padding: 0 16px; display: flex; align-items: center; border: 2px solid #111111; color: #111111; font-weight: 700; text-decoration: none">Quitter la démo</a>
+<button type="button" onClick="{{ print }}" style="min-height: 44px; padding: 0 18px; border: 1.5px solid #C8102E; background: #C8102E; color: #FFFFFF; font-weight: 700; font-size: 15px; border-radius: 8px">Imprimer ou enregistrer en PDF</button>
+<a href="index.html" style="min-height: 44px; padding: 0 16px; display: flex; align-items: center; border: 1px solid #111111; color: #111111; font-weight: 700; text-decoration: none; border-radius: 8px">Quitter la démo</a>
 </div>
 </div>
 </div>
 
-<article class="rl-sheet" style="max-width: 1000px; margin: 32px auto 0; background: #FFFFFF; border: 1px solid #D9D9D9; padding: 48px 56px; box-sizing: border-box">
+<article class="rl-sheet" style="max-width: 1000px; margin: 32px auto 0; background: #FFFFFF; border: 1px solid #D9D9D9; padding: 48px 56px; box-sizing: border-box; border-radius: 12px">
 
-<div style="background: #111111; color: #FFFFFF; padding: 10px 14px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 32px">Exemple fictif · personnes, comptes et messages inventés pour la démonstration</div>
+<div style="background: #111111; color: #FFFFFF; padding: 10px 14px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 32px; border-radius: 12px">Exemple fictif · personnes, comptes et messages inventés pour la démonstration</div>
 
-<header style="display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-start; border-bottom: 3px solid #111111; padding-bottom: 24px">
+<header style="display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid #111111; padding-bottom: 24px">
 <div>
 <div style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -0.02em">ligne<span style="color: #C8102E">—</span>rouge</div>
 <h1 style="margin: 16px 0 6px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 40px; line-height: 1.05; letter-spacing: -0.02em">Dossier de preuve</h1>
@@ -58,10 +58,10 @@ button{font:inherit;cursor:pointer}
 <section aria-labelledby="d-resume" style="margin-top: 32px">
 <h2 id="d-resume" style="margin: 0 0 16px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 20px">1. Résumé</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px">
-<div style="border: 3px solid #C8102E; padding: 14px 16px"><div style="font-size: 13px; color: #5E5E5E">Niveau le plus grave</div><div style="display: flex; align-items: center; gap: 8px; margin-top: 6px"><span aria-hidden="true" style="display: flex; gap: 3px"><span style="width: 5px; height: 22px; background: #C8102E"></span><span style="width: 5px; height: 22px; background: #C8102E"></span><span style="width: 5px; height: 22px; background: #C8102E"></span><span style="width: 5px; height: 22px; background: #C8102E"></span><span style="width: 5px; height: 22px; background: #C8102E"></span></span><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 20px; color: #C8102E">5 · Menace de mort</span></div></div>
-<div style="border: 2px solid #111111; padding: 14px 16px"><div style="font-size: 13px; color: #5E5E5E">Messages au dossier</div><div style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 26px; margin-top: 4px">5 en 21 jours</div></div>
-<div style="border: 2px solid #111111; padding: 14px 16px"><div style="font-size: 13px; color: #5E5E5E">Tendance</div><div style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 26px; margin-top: 4px; color: #C8102E">Escalade</div><div style="font-size: 13px; color: #2B2B2B">du niveau 1 au niveau 5</div></div>
-<div style="border: 2px solid #111111; padding: 14px 16px"><div style="font-size: 13px; color: #5E5E5E">Vérification humaine</div><div style="font-weight: 700; font-size: 15px; margin-top: 6px">Confirmée le 19 déc. 2026 à 08 h 26</div><div style="font-size: 13px; color: #2B2B2B">par un intervenant de la Ligne Rouge</div></div>
+<div style="border: 1.5px solid #C8102E; padding: 14px 16px; border-radius: 12px"><div style="font-size: 13px; color: #5E5E5E">Niveau le plus grave</div><div style="display: flex; align-items: center; gap: 8px; margin-top: 6px"><span aria-hidden="true" style="display: flex; gap: 3px"><span style="width: 5px; height: 22px; background: #C8102E"></span><span style="width: 5px; height: 22px; background: #C8102E"></span><span style="width: 5px; height: 22px; background: #C8102E"></span><span style="width: 5px; height: 22px; background: #C8102E"></span><span style="width: 5px; height: 22px; background: #C8102E"></span></span><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 20px; color: #C8102E">5 · Menace de mort</span></div></div>
+<div style="border: 1px solid #111111; padding: 14px 16px; border-radius: 12px"><div style="font-size: 13px; color: #5E5E5E">Messages au dossier</div><div style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 26px; margin-top: 4px">5 en 21 jours</div></div>
+<div style="border: 1px solid #111111; padding: 14px 16px; border-radius: 12px"><div style="font-size: 13px; color: #5E5E5E">Tendance</div><div style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 26px; margin-top: 4px; color: #C8102E">Escalade</div><div style="font-size: 13px; color: #2B2B2B">du niveau 1 au niveau 5</div></div>
+<div style="border: 1px solid #111111; padding: 14px 16px; border-radius: 12px"><div style="font-size: 13px; color: #5E5E5E">Vérification humaine</div><div style="font-weight: 700; font-size: 15px; margin-top: 6px">Confirmée le 19 déc. 2026 à 08 h 26</div><div style="font-size: 13px; color: #2B2B2B">par un intervenant de la Ligne Rouge</div></div>
 </div>
 <p style="margin: 16px 0 0; font-size: 15px; line-height: 1.6; color: #2B2B2B">Un même compte Instagram a écrit cinq messages à la personne visée entre le 28 novembre et le 19 décembre 2026. Les messages passent du mépris à l’insulte, puis au harcèlement, à l’intimidation et enfin à une menace explicite de s’en prendre à elle à la sortie de son lieu de travail.</p>
 </section>
@@ -146,7 +146,7 @@ button{font:inherit;cursor:pointer}
 <li>Prévenir l’employeur pour la sécurité à l’entrée et à la sortie du travail.</li>
 </ol>
 </div>
-<div style="flex: 1 1 300px; min-width: 0; background: #F2F2F2; padding: 18px 20px">
+<div style="flex: 1 1 300px; min-width: 0; background: #F2F2F2; padding: 18px 20px; border-radius: 12px">
 <h2 style="margin: 0 0 10px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 16px">Méthode et limites</h2>
 <p style="margin: 0; font-size: 13px; line-height: 1.55; color: #2B2B2B">Messages collectés automatiquement en lecture seule sur le compte de la personne visée, avec son accord. Classement par intelligence artificielle, confirmé par un intervenant pour les niveaux 4 et 5. Ce dossier appuie une plainte ; il ne remplace ni une enquête ni un avis juridique.</p>
 </div>

@@ -23,10 +23,10 @@ button{font:inherit;cursor:pointer}
 
 <div style="font-family: Inter, system-ui, sans-serif; color: #111111; background: #FFFFFF; min-height: 100vh; display: flex; flex-wrap: wrap">
 
-<nav aria-label="Menu" style="flex: 1 1 220px; max-width: 100%; background: #FFFFFF; border-right: 3px solid #111111; padding: 24px 20px; display: flex; flex-direction: column; gap: 28px; box-sizing: border-box">
+<nav aria-label="Menu" style="flex: 1 1 220px; max-width: 100%; background: #FFFFFF; border-right: 1px solid #111111; padding: 24px 20px; display: flex; flex-direction: column; gap: 28px; box-sizing: border-box">
 <a href="index.html" aria-label="ligne-rouge.ca, accueil" style="display: flex; align-items: center; text-decoration: none"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -0.02em; color: #111111">ligne<span style="color: #C8102E">—</span>rouge</span></a>
 <div style="display: flex; flex-direction: column; gap: 4px; font-size: 15px">
-<a href="tableau.html" style="color: #FFFFFF; background: #111111; text-decoration: none; padding: 12px; font-weight: 600">Tableau de bord</a>
+<a href="tableau.html" style="color: #FFFFFF; background: #111111; text-decoration: none; padding: 12px; font-weight: 600; border-radius: 8px">Tableau de bord</a>
 <a href="#messages" style="color: #111111; text-decoration: none; padding: 12px">Messages classés</a>
 <a href="#coeurs" style="color: #111111; text-decoration: none; padding: 12px">Cœurs verts</a>
 <a href="#recidivistes" style="color: #111111; text-decoration: none; padding: 12px">Comptes récidivistes</a>
@@ -46,16 +46,16 @@ button{font:inherit;cursor:pointer}
 <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #5E5E5E">Démo · profil</span>
 <div role="group" aria-label="Choisir un profil de démonstration" style="display: flex; flex-wrap: wrap; gap: 8px">
 <sc-for list="{{ personas }}" as="ps" hint-placeholder-count="4">
-<button type="button" onClick="{{ ps.pick }}" aria-pressed="{{ ps.pressed }}" style="min-height: 52px; padding: 6px 16px; border: 2px solid #111111; background: {{ ps.bg }}; color: {{ ps.color }}; text-align: left; display: flex; flex-direction: column; justify-content: center">
+<button type="button" onClick="{{ ps.pick }}" aria-pressed="{{ ps.pressed }}" style="min-height: 52px; padding: 6px 16px; border: 1px solid #111111; background: {{ ps.bg }}; color: {{ ps.color }}; text-align: left; display: flex; flex-direction: column; justify-content: center; border-radius: 8px">
 <span style="font-weight: 700; font-size: 14px">{{ ps.short }}</span>
 <span style="font-size: 12px">{{ ps.tag }}</span>
 </button>
 </sc-for>
 </div>
-<a href="index.html" style="margin-left: auto; min-height: 48px; padding: 0 18px; display: flex; align-items: center; gap: 8px; border: 2px solid #C8102E; background: #FFFFFF; color: #C8102E; font-weight: 700; font-size: 15px; text-decoration: none"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>Quitter la démo</a>
+<a href="index.html" style="margin-left: auto; min-height: 48px; padding: 0 18px; display: flex; align-items: center; gap: 8px; border: 1.5px solid #C8102E; background: #FFFFFF; color: #C8102E; font-weight: 700; font-size: 15px; text-decoration: none; border-radius: 8px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>Quitter la démo</a>
 </div>
 
-<div role="alert" style="background: #C8102E; color: #FFFFFF; padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+<div role="alert" style="background: #C8102E; color: #FFFFFF; padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; border-radius: 12px">
 <div style="display: flex; gap: 16px; align-items: center; min-width: 0; flex: 1 1 360px">
 <span aria-hidden="true" style="display: flex; gap: 3px; flex-shrink: 0"><span style="width: 5px; height: 28px; background: #FFFFFF"></span><span style="width: 5px; height: 28px; background: #FFFFFF"></span><span style="width: 5px; height: 28px; background: #FFFFFF"></span><span style="width: 5px; height: 28px; background: #FFFFFF"></span><span style="width: 5px; height: 28px; background: #FFFFFF"></span></span>
 <div>
@@ -73,7 +73,7 @@ button{font:inherit;cursor:pointer}
 
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px">
 <sc-for list="{{ p.kpis }}" as="k" hint-placeholder-count="5">
-<div style="border: 2px solid {{ k.border }}; background: {{ k.bg }}; padding: 18px 20px">
+<div style="border: 1px solid {{ k.border }}; background: {{ k.bg }}; padding: 18px 20px; border-radius: 12px">
 <div style="font-size: 14px; color: #2B2B2B">{{ k.label }}</div>
 <div style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 32px; margin-top: 6px; color: {{ k.color }}">{{ k.value }}</div>
 <div style="font-size: 13px; color: #5E5E5E; margin-top: 4px">{{ k.sub }}</div>
@@ -81,7 +81,7 @@ button{font:inherit;cursor:pointer}
 </sc-for>
 </div>
 
-<section id="tendance" aria-labelledby="tendance-titre" style="border: 2px solid #111111; padding: 22px 24px; display: flex; flex-direction: column; gap: 14px">
+<section id="tendance" aria-labelledby="tendance-titre" style="border: 1px solid #111111; padding: 22px 24px; display: flex; flex-direction: column; gap: 14px">
 <div style="display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; justify-content: space-between">
 <h2 id="tendance-titre" style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 22px">Tendance sur 30 jours</h2>
 <span style="font-size: 14px; color: #5E5E5E">Chaque vague est reliée à l’événement qui l’a déclenchée</span>
@@ -117,10 +117,10 @@ button{font:inherit;cursor:pointer}
 <rect x="48" y="44" width="796" height="292" fill="transparent"></rect>
 </svg>
 <sc-for list="{{ chart.badges }}" as="bd" hint-placeholder-count="3">
-<span aria-hidden="true" style="position: absolute; top: 0; left: {{ bd.left }}; transform: translateX(-50%); width: 22px; height: 22px; background: {{ bd.color }}; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; pointer-events: none">{{ bd.n }}</span>
+<span aria-hidden="true" style="position: absolute; top: 0; left: {{ bd.left }}; transform: translateX(-50%); width: 22px; height: 22px; background: {{ bd.color }}; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; pointer-events: none; border-radius: 6px">{{ bd.n }}</span>
 </sc-for>
 <sc-if value="{{ chart.hasTip }}" hint-placeholder-val="{{ false }}">
-<div role="status" style="position: absolute; top: 14%; left: {{ chart.tipLeft }}; transform: translateX({{ chart.tipShift }}); background: #FFFFFF; border: 2px solid #111111; padding: 10px 12px; font-size: 13px; line-height: 1.45; min-width: 180px; max-width: 260px; pointer-events: none">
+<div role="status" style="position: absolute; top: 14%; left: {{ chart.tipLeft }}; transform: translateX({{ chart.tipShift }}); background: #FFFFFF; border: 1px solid #111111; padding: 10px 12px; font-size: 13px; line-height: 1.45; min-width: 180px; max-width: 260px; pointer-events: none; border-radius: 12px">
 <div style="font-weight: 700">{{ chart.tipDate }}</div>
 <div style="display: flex; justify-content: space-between; gap: 12px"><span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 3px; background: #C8102E"></span>Ligne rouge</span><span style="font-weight: 700">{{ chart.tipH }}</span></div>
 <div style="display: flex; justify-content: space-between; gap: 12px"><span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 3px; background: #1E7A46"></span>Cœurs verts</span><span style="font-weight: 700">{{ chart.tipG }}</span></div>
@@ -132,7 +132,7 @@ button{font:inherit;cursor:pointer}
 <ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px">
 <sc-for list="{{ chart.events }}" as="ev" hint-placeholder-count="3">
 <li style="border-top: 3px solid {{ ev.color }}; padding-top: 10px; display: flex; gap: 12px">
-<span aria-hidden="true" style="flex-shrink: 0; width: 24px; height: 24px; background: {{ ev.color }}; color: #FFFFFF; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{ ev.n }}</span>
+<span aria-hidden="true" style="flex-shrink: 0; width: 24px; height: 24px; background: {{ ev.color }}; color: #FFFFFF; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; border-radius: 6px">{{ ev.n }}</span>
 <div style="min-width: 0">
 <div style="font-size: 13px; color: #5E5E5E">{{ ev.date }} · {{ ev.kindLabel }}</div>
 <div style="font-weight: 700; font-size: 15px; margin-top: 2px">{{ ev.label }}</div>
@@ -146,7 +146,7 @@ button{font:inherit;cursor:pointer}
 <summary style="cursor: pointer; font-weight: 600; min-height: 32px">Voir les données jour par jour</summary>
 <div style="overflow-x: auto; max-height: 280px; overflow-y: auto; margin-top: 8px">
 <table style="border-collapse: collapse; width: 100%; font-size: 13px">
-<thead><tr><th scope="col" style="text-align: left; padding: 6px 8px; border-bottom: 2px solid #111111">Jour</th><th scope="col" style="text-align: right; padding: 6px 8px; border-bottom: 2px solid #111111">Ligne rouge</th><th scope="col" style="text-align: right; padding: 6px 8px; border-bottom: 2px solid #111111">Cœurs verts</th><th scope="col" style="text-align: left; padding: 6px 8px; border-bottom: 2px solid #111111">Événement</th></tr></thead>
+<thead><tr><th scope="col" style="text-align: left; padding: 6px 8px; border-bottom: 1px solid #111111">Jour</th><th scope="col" style="text-align: right; padding: 6px 8px; border-bottom: 1px solid #111111">Ligne rouge</th><th scope="col" style="text-align: right; padding: 6px 8px; border-bottom: 1px solid #111111">Cœurs verts</th><th scope="col" style="text-align: left; padding: 6px 8px; border-bottom: 1px solid #111111">Événement</th></tr></thead>
 <tbody><tr data-for="{{ chart.rows }}" data-as="row"><td style="padding: 5px 8px; border-bottom: 1px solid #F2F2F2">{{ row.date }}</td><td style="padding: 5px 8px; border-bottom: 1px solid #F2F2F2; text-align: right">{{ row.h }}</td><td style="padding: 5px 8px; border-bottom: 1px solid #F2F2F2; text-align: right">{{ row.g }}</td><td style="padding: 5px 8px; border-bottom: 1px solid #F2F2F2">{{ row.ev }}</td></tr></tbody>
 </table>
 </div>
@@ -160,7 +160,7 @@ button{font:inherit;cursor:pointer}
 <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
 <h2 style="margin: 0 12px 0 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 22px">Messages classés</h2>
 <sc-for list="{{ filters }}" as="f" hint-placeholder-count="8">
-<button type="button" onClick="{{ f.pick }}" aria-pressed="{{ f.pressed }}" style="min-height: 44px; padding: 0 14px; font-size: 14px; font-weight: 600; border: 2px solid {{ f.border }}; background: {{ f.bg }}; color: {{ f.color }}; display: flex; align-items: center; gap: 6px">
+<button type="button" onClick="{{ f.pick }}" aria-pressed="{{ f.pressed }}" style="min-height: 44px; padding: 0 14px; font-size: 14px; font-weight: 600; border: 1px solid {{ f.border }}; background: {{ f.bg }}; color: {{ f.color }}; display: flex; align-items: center; gap: 6px; border-radius: 8px">
 <sc-if value="{{ f.heart }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="M12 21 C 5 15.5 2 12.3 2 8.3 C 2 5.3 4.3 3 7.2 3 C 9.2 3 10.9 4.1 12 5.8 C 13.1 4.1 14.8 3 16.8 3 C 19.7 3 22 5.3 22 8.3 C 22 12.3 19 15.5 12 21 Z" fill="{{ f.heartColor }}"></path></svg></sc-if>
 {{ f.label }}
 </button>
@@ -169,7 +169,7 @@ button{font:inherit;cursor:pointer}
 <div role="group" aria-label="Filtrer par nature de la haine" style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
 <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #5E5E5E; margin-right: 4px">Nature</span>
 <sc-for list="{{ cats }}" as="c" hint-placeholder-count="4">
-<button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.pressed }}" style="min-height: 44px; padding: 0 12px; font-size: 14px; font-weight: 600; border: 2px solid #111111; background: {{ c.bg }}; color: {{ c.color }}; display: flex; align-items: center; gap: 8px">
+<button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.pressed }}" style="min-height: 44px; padding: 0 12px; font-size: 14px; font-weight: 600; border: 1px solid #111111; background: {{ c.bg }}; color: {{ c.color }}; display: flex; align-items: center; gap: 8px; border-radius: 8px">
 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ c.icon }}"></path></svg>
 <span>{{ c.label }}</span><span style="font-weight: 800">{{ c.count }}</span>
 </button>
@@ -177,7 +177,7 @@ button{font:inherit;cursor:pointer}
 </div>
 
 <sc-for list="{{ items }}" as="m" hint-placeholder-count="7">
-<article style="border: {{ m.border }}; background: {{ m.bg }}; padding: 18px 20px; display: flex; gap: 18px">
+<article style="border: {{ m.border }}; background: {{ m.bg }}; padding: 18px 20px; display: flex; gap: 18px; border-radius: 12px">
 <sc-if value="{{ m.kind }}" hint-placeholder-val="{{ false }}">
 <svg aria-hidden="true" width="40" height="36" viewBox="0 0 24 22" style="flex-shrink: 0"><path d="M12 21 C 5 15.5 2 12.3 2 8.3 C 2 5.3 4.3 3 7.2 3 C 9.2 3 10.9 4.1 12 5.8 C 13.1 4.1 14.8 3 16.8 3 C 19.7 3 22 5.3 22 8.3 C 22 12.3 19 15.5 12 21 Z" fill="#1E7A46"></path></svg>
 </sc-if>
@@ -189,40 +189,40 @@ button{font:inherit;cursor:pointer}
 <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px">
 <div style="display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: #5E5E5E">
 <span style="font-weight: 700; color: {{ m.levelColor }}">{{ m.levelLabel }}</span>
-<sc-for list="{{ m.tags }}" as="tg" hint-placeholder-count="1"><span style="display: inline-flex; align-items: center; gap: 4px; border: 1px solid #111111; padding: 0 6px; color: #111111; font-weight: 600"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ tg.icon }}"></path></svg>{{ tg.label }}</span></sc-for>
+<sc-for list="{{ m.tags }}" as="tg" hint-placeholder-count="1"><span style="display: inline-flex; align-items: center; gap: 4px; border: 1px solid #111111; padding: 0 6px; color: #111111; font-weight: 600; border-radius: 6px"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ tg.icon }}"></path></svg>{{ tg.label }}</span></sc-for>
 <span>{{ m.platform }}</span><span>{{ m.author }}</span><span>{{ m.time }}</span>
 </div>
 <sc-if value="{{ m.shown }}" hint-placeholder-val="{{ true }}">
 <p style="margin: 0; font-size: 16px; line-height: 1.5">« {{ m.text }} »</p>
 </sc-if>
 <sc-if value="{{ m.hidden }}" hint-placeholder-val="{{ false }}">
-<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #5E5E5E; background: #F2F2F2; padding: 10px 12px">Contenu masqué pour vous protéger. {{ m.why }}</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #5E5E5E; background: #F2F2F2; padding: 10px 12px; border-radius: 8px">Contenu masqué pour vous protéger. {{ m.why }}</p>
 </sc-if>
 <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
 <sc-if value="{{ m.canReveal }}" hint-placeholder-val="{{ false }}">
-<button type="button" onClick="{{ m.toggle }}" style="min-height: 44px; padding: 0 14px; font-size: 14px; font-weight: 600; border: 1px solid #111111; background: #FFFFFF; color: #111111">{{ m.toggleLabel }}</button>
+<button type="button" onClick="{{ m.toggle }}" style="min-height: 44px; padding: 0 14px; font-size: 14px; font-weight: 600; border: 1px solid #111111; background: #FFFFFF; color: #111111; border-radius: 8px">{{ m.toggleLabel }}</button>
 </sc-if>
 <span style="font-size: 14px; color: {{ m.statusColor }}; font-weight: {{ m.statusWeight }}">{{ m.status }}</span>
 <sc-if value="{{ m.canLove }}" hint-placeholder-val="{{ false }}">
-<button type="button" onClick="{{ m.openLove }}" aria-expanded="{{ m.loveExpanded }}" style="min-height: 44px; padding: 0 14px; font-size: 14px; font-weight: 700; border: 2px solid #1E7A46; background: {{ m.loveBg }}; color: {{ m.loveColor }}; display: flex; align-items: center; gap: 8px"><svg aria-hidden="true" width="16" height="15" viewBox="0 0 24 22"><path d="M12 21 C 5 15.5 2 12.3 2 8.3 C 2 5.3 4.3 3 7.2 3 C 9.2 3 10.9 4.1 12 5.8 C 13.1 4.1 14.8 3 16.8 3 C 19.7 3 22 5.3 22 8.3 C 22 12.3 19 15.5 12 21 Z" fill="{{ m.heartFill }}"></path></svg>{{ m.loveLabel }}</button>
+<button type="button" onClick="{{ m.openLove }}" aria-expanded="{{ m.loveExpanded }}" style="min-height: 44px; padding: 0 14px; font-size: 14px; font-weight: 700; border: 1.5px solid #1E7A46; background: {{ m.loveBg }}; color: {{ m.loveColor }}; display: flex; align-items: center; gap: 8px; border-radius: 8px"><svg aria-hidden="true" width="16" height="15" viewBox="0 0 24 22"><path d="M12 21 C 5 15.5 2 12.3 2 8.3 C 2 5.3 4.3 3 7.2 3 C 9.2 3 10.9 4.1 12 5.8 C 13.1 4.1 14.8 3 16.8 3 C 19.7 3 22 5.3 22 8.3 C 22 12.3 19 15.5 12 21 Z" fill="{{ m.heartFill }}"></path></svg>{{ m.loveLabel }}</button>
 </sc-if>
 <sc-if value="{{ m.noLove }}" hint-placeholder-val="{{ false }}">
 <span style="font-size: 13px; color: #5E5E5E">{{ m.noLoveText }}</span>
 </sc-if>
 </div>
 <sc-if value="{{ m.composing }}" hint-placeholder-val="{{ false }}">
-<div style="border: 2px solid #1E7A46; background: #EEF7F1; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<div style="border: 1.5px solid #1E7A46; background: #EEF7F1; padding: 14px; display: flex; flex-direction: column; gap: 10px; border-radius: 12px">
 <label for="{{ m.draftId }}" style="font-size: 13px; font-weight: 700; color: #1E7A46">Réponse proposée par la Ligne Rouge · {{ m.editHint }}</label>
-<textarea id="{{ m.draftId }}" rows="3" value="{{ m.draft }}" onChange="{{ m.onDraft }}" style="font: inherit; font-size: 15px; line-height: 1.5; padding: 10px 12px; border: 1px solid #1E7A46; background: #FFFFFF; color: #111111; resize: vertical"></textarea>
+<textarea id="{{ m.draftId }}" rows="3" value="{{ m.draft }}" onChange="{{ m.onDraft }}" style="font: inherit; font-size: 15px; line-height: 1.5; padding: 10px 12px; border: 1px solid #1E7A46; background: #FFFFFF; color: #111111; resize: vertical; border-radius: 8px"></textarea>
 <div style="display: flex; flex-wrap: wrap; gap: 8px">
-<button type="button" onClick="{{ m.send }}" style="min-height: 44px; padding: 0 16px; font-size: 14px; font-weight: 700; border: 2px solid #1E7A46; background: #1E7A46; color: #FFFFFF">{{ m.sendLabel }}</button>
-<button type="button" onClick="{{ m.next }}" style="min-height: 44px; padding: 0 14px; font-size: 14px; font-weight: 600; border: 1px solid #111111; background: #FFFFFF; color: #111111">Autre suggestion</button>
-<button type="button" onClick="{{ m.cancel }}" style="min-height: 44px; padding: 0 14px; font-size: 14px; font-weight: 600; border: 1px solid #D9D9D9; background: #FFFFFF; color: #111111">Annuler</button>
+<button type="button" onClick="{{ m.send }}" style="min-height: 44px; padding: 0 16px; font-size: 14px; font-weight: 700; border: 1.5px solid #1E7A46; background: #1E7A46; color: #FFFFFF; border-radius: 8px">{{ m.sendLabel }}</button>
+<button type="button" onClick="{{ m.next }}" style="min-height: 44px; padding: 0 14px; font-size: 14px; font-weight: 600; border: 1px solid #111111; background: #FFFFFF; color: #111111; border-radius: 8px">Autre suggestion</button>
+<button type="button" onClick="{{ m.cancel }}" style="min-height: 44px; padding: 0 14px; font-size: 14px; font-weight: 600; border: 1px solid #D9D9D9; background: #FFFFFF; color: #111111; border-radius: 8px">Annuler</button>
 </div>
 </div>
 </sc-if>
 <sc-if value="{{ m.sent }}" hint-placeholder-val="{{ false }}">
-<div style="border-left: 3px solid #1E7A46; padding: 4px 0 4px 12px; font-size: 14px; line-height: 1.5">
+<div style="border-left: 2px solid #1E7A46; padding: 4px 0 4px 12px; font-size: 14px; line-height: 1.5">
 <div style="font-weight: 700; color: #1E7A46">{{ m.sentLabel }}</div>
 <div style="color: #2B2B2B">« {{ m.sentText }} »</div>
 </div>
@@ -231,13 +231,13 @@ button{font:inherit;cursor:pointer}
 </article>
 </sc-for>
 <sc-if value="{{ noItems }}" hint-placeholder-val="{{ false }}">
-<p style="margin: 0; padding: 20px; border: 1px dashed #5E5E5E; font-size: 15px; color: #2B2B2B">Aucun message de cet exemple ne correspond à ces filtres. <button type="button" onClick="{{ resetFilters }}" style="min-height: 44px; padding: 0 12px; margin-left: 6px; border: 1px solid #111111; background: #FFFFFF; color: #111111; font-weight: 600">Tout afficher</button></p>
+<p style="margin: 0; padding: 20px; border: 1px dashed #5E5E5E; font-size: 15px; color: #2B2B2B; border-radius: 8px">Aucun message de cet exemple ne correspond à ces filtres. <button type="button" onClick="{{ resetFilters }}" style="min-height: 44px; padding: 0 12px; margin-left: 6px; border: 1px solid #111111; background: #FFFFFF; color: #111111; font-weight: 600; border-radius: 8px">Tout afficher</button></p>
 </sc-if>
 </section>
 
 <aside style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
 
-<div id="coeurs" style="border: 3px solid #1E7A46; background: #EEF7F1; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+<div id="coeurs" style="border: 1.5px solid #1E7A46; background: #EEF7F1; padding: 20px; display: flex; flex-direction: column; gap: 10px; border-radius: 12px">
 <div style="display: flex; align-items: center; gap: 10px">
 <svg aria-hidden="true" width="26" height="24" viewBox="0 0 24 22"><path d="M12 21 C 5 15.5 2 12.3 2 8.3 C 2 5.3 4.3 3 7.2 3 C 9.2 3 10.9 4.1 12 5.8 C 13.1 4.1 14.8 3 16.8 3 C 19.7 3 22 5.3 22 8.3 C 22 12.3 19 15.5 12 21 Z" fill="#1E7A46"></path></svg>
 <h2 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 18px">Cœurs verts</h2>
@@ -246,11 +246,11 @@ button{font:inherit;cursor:pointer}
 <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #2B2B2B">Messages bienveillants mis en avant cette semaine. Pour chaque message haineux, {{ p.ratio }}.</p>
 <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #111111; font-weight: 600">« {{ p.bestHeart }} »</p>
 <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #2B2B2B; border-top: 1px solid #B9DCC6; padding-top: 10px"><strong>{{ p.calmLabel }} :</strong> {{ p.calmDef }}</p>
-<button type="button" onClick="{{ showHearts }}" style="min-height: 44px; border: 2px solid #1E7A46; background: #1E7A46; color: #FFFFFF; font-weight: 700; font-size: 14px">Voir seulement les cœurs verts</button>
+<button type="button" onClick="{{ showHearts }}" style="min-height: 44px; border: 1.5px solid #1E7A46; background: #1E7A46; color: #FFFFFF; font-weight: 700; font-size: 14px; border-radius: 8px">Voir seulement les cœurs verts</button>
 </div>
 
 <sc-if value="{{ p.teen }}" hint-placeholder-val="{{ false }}">
-<div style="border: 3px solid #111111; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<div style="border: 1px solid #111111; padding: 20px; display: flex; flex-direction: column; gap: 14px; border-radius: 12px">
 <div>
 <h2 style="margin: 0 0 4px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 20px">Parades</h2>
 <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #5E5E5E">Choisies avec Émilie-Rose et ses parents. Elle est avertie de chaque action.</p>
@@ -262,17 +262,17 @@ button{font:inherit;cursor:pointer}
 <div style="font-weight: 700; font-size: 15px">{{ pa.title }}</div>
 <div style="font-size: 14px; line-height: 1.45; color: #2B2B2B; margin-top: 2px">{{ pa.text }}</div>
 </div>
-<button type="button" role="switch" aria-checked="{{ pa.checked }}" aria-label="{{ pa.title }}" onClick="{{ pa.toggle }}" style="flex-shrink: 0; min-width: 72px; min-height: 44px; border: 2px solid {{ pa.border }}; background: {{ pa.bg }}; color: {{ pa.color }}; font-weight: 700; font-size: 13px">{{ pa.state }}</button>
+<button type="button" role="switch" aria-checked="{{ pa.checked }}" aria-label="{{ pa.title }}" onClick="{{ pa.toggle }}" style="flex-shrink: 0; min-width: 72px; min-height: 44px; border: 1px solid {{ pa.border }}; background: {{ pa.bg }}; color: {{ pa.color }}; font-weight: 700; font-size: 13px; border-radius: 8px">{{ pa.state }}</button>
 </div>
 <sc-if value="{{ pa.hasPreview }}" hint-placeholder-val="{{ false }}">
-<p style="margin: 0; font-size: 14px; line-height: 1.5; background: #F2F2F2; padding: 10px 12px; color: #111111">{{ pa.preview }}</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; background: #F2F2F2; padding: 10px 12px; color: #111111; border-radius: 8px">{{ pa.preview }}</p>
 </sc-if>
 </div>
 </sc-for>
 </div>
 </sc-if>
 
-<div style="border: 2px solid #111111; padding: 20px">
+<div style="border: 1px solid #111111; padding: 20px; border-radius: 12px">
 <h2 style="margin: 0 0 16px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 18px">Répartition</h2>
 <div style="display: flex; flex-direction: column; gap: 12px">
 <sc-for list="{{ dist }}" as="d" hint-placeholder-count="6">
@@ -285,22 +285,22 @@ button{font:inherit;cursor:pointer}
 </div>
 </div>
 
-<div id="recidivistes" style="border: 2px solid #111111; padding: 20px">
+<div id="recidivistes" style="border: 1px solid #111111; padding: 20px; border-radius: 12px">
 <h2 style="margin: 0 0 14px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 18px">Comptes récidivistes</h2>
 <sc-for list="{{ p.repeaters }}" as="r" hint-placeholder-count="3">
 <div style="padding: 10px 0; border-top: 1px solid #F2F2F2; font-size: 14px; display: flex; flex-direction: column; gap: 6px">
 <div style="display: flex; justify-content: space-between; gap: 12px"><span style="font-weight: 600">{{ r.handle }}</span><span style="color: #5E5E5E; text-align: right">{{ r.info }}</span></div>
 <div style="display: flex; flex-wrap: wrap; gap: 6px">
-<sc-for list="{{ r.profile }}" as="rp" hint-placeholder-count="2"><span style="display: inline-flex; align-items: center; gap: 4px; background: #F2F2F2; padding: 2px 8px; font-size: 13px; color: #111111"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ rp.icon }}"></path></svg>{{ rp.label }} <strong>{{ rp.count }}</strong></span></sc-for>
+<sc-for list="{{ r.profile }}" as="rp" hint-placeholder-count="2"><span style="display: inline-flex; align-items: center; gap: 4px; background: #F2F2F2; padding: 2px 8px; font-size: 13px; color: #111111; border-radius: 6px"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ rp.icon }}"></path></svg>{{ rp.label }} <strong>{{ rp.count }}</strong></span></sc-for>
 </div>
 </div>
 </sc-for>
 </div>
 
-<div id="dossier" style="border: 3px solid #C8102E; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<div id="dossier" style="border: 1.5px solid #C8102E; padding: 20px; display: flex; flex-direction: column; gap: 12px; border-radius: 12px">
 <h2 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 18px">{{ p.dossierTitle }}</h2>
 <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #2B2B2B">{{ p.dossierText }}</p>
-<a class="rl-btn" href="dossier.html" style="background: #C8102E; color: #FFFFFF; text-decoration: none; padding: 13px 16px; font-weight: 600; text-align: center">{{ p.dossierCta }}</a>
+<a class="rl-btn" href="dossier.html" style="background: #C8102E; color: #FFFFFF; text-decoration: none; padding: 13px 16px; font-weight: 600; text-align: center; border-radius: 8px">{{ p.dossierCta }}</a>
 <span style="font-size: 13px; color: #5E5E5E; text-align: center">Exemple : le dossier de Collette</span>
 <a href="#dossier" style="color: #111111; text-align: center; font-size: 14px; padding: 8px">Parler à un intervenant de la Ligne Rouge</a>
 </div>
@@ -502,7 +502,7 @@ class Component extends DCLogic {
       return Object.assign({}, m, love, {
         kind: kind, notKind: !kind,
         tags: m.tagIds.map(function (x) { return { label: CATS[x].short, icon: CATS[x].icon }; }), bars: bars,
-        border: kind ? '2px solid ' + GREEN : '1px solid #D9D9D9',
+        border: kind ? '1.5px solid ' + GREEN : '1px solid #D9D9D9',
         bg: kind ? '#EEF7F1' : '#FFFFFF',
         levelLabel: kind ? 'Cœur vert · message bienveillant' : (m.n === 0 ? '' : m.n + (m.n === 1 ? ' ligne · ' : ' lignes · ')) + names[m.n],
         levelColor: kind ? GREEN : colors[m.n],

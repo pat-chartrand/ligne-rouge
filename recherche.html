@@ -17,8 +17,8 @@ button{font:inherit;cursor:pointer}
 .rl-btn:hover{background:#8A0B20 !important}
 .t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%;font-size:14px}
 .t th,.t td{padding:10px 12px;border-bottom:1px solid #D9D9D9;text-align:left}
-.t thead th{border-bottom:2px solid #111111;font-weight:700}
-.rl-field{font:inherit;font-size:15px;padding:10px 12px;border:2px solid #111111;background:#FFFFFF;color:#111111;width:100%;box-sizing:border-box;min-height:44px}
+.t thead th{border-bottom:1px solid #111111;font-weight:700}
+.rl-field{font:inherit;font-size:15px;padding:10px 12px;border:1px solid #111111;border-radius:8px;background:#FFFFFF;color:#111111;width:100%;box-sizing:border-box;min-height:44px}
 </style>
 </head>
 <body>
@@ -35,12 +35,12 @@ button{font:inherit;cursor:pointer}
 <a href="#pouls" style="color: #111111; text-decoration: none">Le pouls</a>
 <a href="#jeux" style="color: #111111; text-decoration: none">Jeux de données</a>
 <a href="#ethique" style="color: #111111; text-decoration: none">Éthique</a>
-<a class="rl-btn" href="#demande" style="background: #C8102E; color: #FFFFFF; text-decoration: none; padding: 12px 18px; font-weight: 600">Demander un accès</a>
+<a class="rl-btn" href="#demande" style="background: #C8102E; color: #FFFFFF; text-decoration: none; padding: 12px 18px; font-weight: 600; border-radius: 8px">Demander un accès</a>
 </nav>
 </div>
 </header>
 
-<section style="max-width: 1376px; margin: 0 auto; padding: 56px 32px 72px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-end; border-bottom: 3px solid #111111">
+<section style="max-width: 1376px; margin: 0 auto; padding: 56px 32px 72px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-end; border-bottom: 1px solid #111111">
 <div style="flex: 999 1 560px; min-width: 0">
 <p style="margin: 0 0 16px; font-size: 14px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #C8102E">Recherche</p>
 <h1 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: clamp(40px, 4.6vw, 68px); line-height: 1.04; letter-spacing: -0.03em">La haine en ligne se mesure. Nos données sont à vous.</h1>
@@ -53,14 +53,14 @@ button{font:inherit;cursor:pointer}
 </div>
 </section>
 
-<section id="pouls" aria-labelledby="pouls-titre" style="max-width: 1376px; margin: 0 auto; padding: 72px 32px; border-bottom: 3px solid #111111">
+<section id="pouls" aria-labelledby="pouls-titre" style="max-width: 1376px; margin: 0 auto; padding: 72px 32px; border-bottom: 1px solid #111111">
 <div style="display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: flex-end; justify-content: space-between; margin-bottom: 32px">
 <div style="flex: 999 1 520px; min-width: 0">
 <p style="margin: 0 0 14px; font-size: 14px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #C8102E">Le pouls de la société</p>
 <h2 id="pouls-titre" style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: clamp(28px, 3.2vw, 42px); line-height: 1.1; letter-spacing: -0.02em">Le climat en ligne s’améliore-t-il ?</h2>
 <p style="margin: 14px 0 0; font-size: 18px; line-height: 1.55; color: #2B2B2B; max-width: 680px">Mois après mois, la part de messages haineux, leur gravité et la place du soutien. Une mesure publique de la santé de nos échanges.</p>
 </div>
-<div style="flex: 1 1 280px; min-width: 0; border: 3px solid #1E7A46; background: #EEF7F1; padding: 20px 22px">
+<div style="flex: 1 1 280px; min-width: 0; border: 1.5px solid #1E7A46; background: #EEF7F1; padding: 20px 22px; border-radius: 12px">
 <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #1E7A46">Tendance sur 12 mois</div>
 <div style="display: flex; align-items: center; gap: 10px; margin-top: 8px"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1E7A46" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14 M6 13l6 6 6-6"></path></svg><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 30px; color: #1E7A46">Ça s’améliore</span></div>
 <p style="margin: 8px 0 0; font-size: 15px; line-height: 1.5; color: #111111">{{ pulse.headline }}</p>
@@ -101,7 +101,7 @@ button{font:inherit;cursor:pointer}
 <rect x="56" y="24" width="780" height="350" fill="transparent"></rect>
 </svg>
 <sc-if value="{{ pulse.hasTip }}" hint-placeholder-val="{{ false }}">
-<div role="status" style="position: absolute; top: 8%; left: {{ pulse.tipLeft }}; transform: translateX({{ pulse.tipShift }}); background: #FFFFFF; border: 2px solid #111111; padding: 10px 12px; font-size: 13px; line-height: 1.5; min-width: 220px; pointer-events: none">
+<div role="status" style="position: absolute; top: 8%; left: {{ pulse.tipLeft }}; transform: translateX({{ pulse.tipShift }}); background: #FFFFFF; border: 1px solid #111111; padding: 10px 12px; font-size: 13px; line-height: 1.5; min-width: 220px; pointer-events: none; border-radius: 12px">
 <div style="font-weight: 700">{{ pulse.tipMonth }}</div>
 <div style="display: flex; justify-content: space-between; gap: 12px"><span>Messages haineux</span><strong>{{ pulse.tipA }}</strong></div>
 <div style="display: flex; justify-content: space-between; gap: 12px"><span>Menaces parmi eux</span><strong>{{ pulse.tipB }}</strong></div>
@@ -113,7 +113,7 @@ button{font:inherit;cursor:pointer}
 <h3 style="margin: 40px 0 16px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 22px">Par nature de haine, sur 12 mois</h3>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px">
 <sc-for list="{{ pulse.natures }}" as="pn" hint-placeholder-count="7">
-<div style="border: 2px solid #111111; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+<div style="border: 1px solid #111111; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; border-radius: 12px">
 <div style="font-weight: 700; font-size: 15px">{{ pn.label }}</div>
 <svg aria-hidden="true" viewBox="0 0 160 40" style="display: block; width: 100%; height: auto"><path d="{{ pn.spark }}" fill="none" stroke="{{ pn.color }}" stroke-width="2" stroke-linejoin="round"></path></svg>
 <div style="display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: {{ pn.color }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="{{ pn.arrow }}"></path></svg>{{ pn.change }}</div>
@@ -127,31 +127,31 @@ button{font:inherit;cursor:pointer}
 <h2 style="margin: 0 0 32px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: clamp(28px, 3.2vw, 42px); letter-spacing: -0.02em">Trois niveaux d’accès</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
 
-<div style="border: 3px solid #111111; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<div style="border: 1px solid #111111; padding: 28px; display: flex; flex-direction: column; gap: 14px; border-radius: 12px">
 <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #1E7A46">Accès libre</div>
 <h3 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 24px">Indicateurs agrégés</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #2B2B2B; flex: 1">Nombre de messages par mois, plateforme, niveau de lignes rouges et nature de la haine. Aucun texte, aucun compte, et aucune case de moins de 10 messages.</p>
 <div style="font-size: 14px; color: #5E5E5E">CSV ou JSON · mise à jour mensuelle · licence CC BY 4.0</div>
 <div style="display: flex; flex-wrap: wrap; gap: 8px">
-<button type="button" class="rl-btn" onClick="{{ downloadCsv }}" style="min-height: 48px; padding: 0 18px; border: 2px solid #C8102E; background: #C8102E; color: #FFFFFF; font-weight: 700; font-size: 15px">Télécharger (CSV)</button>
-<button type="button" onClick="{{ downloadJson }}" style="min-height: 48px; padding: 0 18px; border: 2px solid #111111; background: #FFFFFF; color: #111111; font-weight: 700; font-size: 15px">JSON</button>
+<button type="button" class="rl-btn" onClick="{{ downloadCsv }}" style="min-height: 48px; padding: 0 18px; border: 1.5px solid #C8102E; background: #C8102E; color: #FFFFFF; font-weight: 700; font-size: 15px; border-radius: 8px">Télécharger (CSV)</button>
+<button type="button" onClick="{{ downloadJson }}" style="min-height: 48px; padding: 0 18px; border: 1px solid #111111; background: #FFFFFF; color: #111111; font-weight: 700; font-size: 15px; border-radius: 8px">JSON</button>
 </div>
 </div>
 
-<div style="border: 3px solid #111111; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<div style="border: 1px solid #111111; padding: 28px; display: flex; flex-direction: column; gap: 14px; border-radius: 12px">
 <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #B4531A">Sur demande</div>
 <h3 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 24px">Corpus de messages anonymisés</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #2B2B2B; flex: 1">Textes des messages classés, caviardés : noms, lieux et comptes remplacés par des codes. Pour entraîner et évaluer des modèles de détection, ou étudier le langage de la haine.</p>
 <div style="font-size: 14px; color: #5E5E5E">Entente de recherche · approbation éthique requise</div>
-<button type="button" onClick="{{ askCorpus }}" style="align-self: flex-start; min-height: 48px; padding: 0 18px; border: 2px solid #111111; background: #FFFFFF; color: #111111; font-weight: 700; font-size: 15px">Demander l’accès</button>
+<button type="button" onClick="{{ askCorpus }}" style="align-self: flex-start; min-height: 48px; padding: 0 18px; border: 1px solid #111111; background: #FFFFFF; color: #111111; font-weight: 700; font-size: 15px; border-radius: 8px">Demander l’accès</button>
 </div>
 
-<div style="border: 3px solid #C8102E; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<div style="border: 1.5px solid #C8102E; padding: 28px; display: flex; flex-direction: column; gap: 14px; border-radius: 12px">
 <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #C8102E">Accès encadré</div>
 <h3 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 24px">Données sensibles</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #2B2B2B; flex: 1">Menaces de niveau 4 et 5, et messages reçus par des personnes mineures. Consultation seulement dans un environnement sécurisé, sans copie possible, après examen par notre comité.</p>
 <div style="font-size: 14px; color: #5E5E5E">Comité d’éthique · environnement sécurisé</div>
-<button type="button" onClick="{{ askSensitive }}" style="align-self: flex-start; min-height: 48px; padding: 0 18px; border: 2px solid #C8102E; background: #FFFFFF; color: #C8102E; font-weight: 700; font-size: 15px">Soumettre un projet</button>
+<button type="button" onClick="{{ askSensitive }}" style="align-self: flex-start; min-height: 48px; padding: 0 18px; border: 1.5px solid #C8102E; background: #FFFFFF; color: #C8102E; font-weight: 700; font-size: 15px; border-radius: 8px">Soumettre un projet</button>
 </div>
 </div>
 </section>
@@ -180,10 +180,10 @@ button{font:inherit;cursor:pointer}
 <div style="max-width: 1376px; margin: 0 auto; padding: 72px 32px">
 <h2 style="margin: 0 0 32px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: clamp(28px, 3.2vw, 42px); letter-spacing: -0.02em">Nos règles pour la recherche</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px 40px">
-<div style="border-top: 3px solid #111111; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 18px; font-weight: 700">Consentement d’abord</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #2B2B2B">Seules les personnes qui l’acceptent voient leurs messages reçus versés aux données de recherche. Elles peuvent se retirer en tout temps.</p></div>
-<div style="border-top: 3px solid #111111; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 18px; font-weight: 700">Personne n’est nommé</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #2B2B2B">Ni les personnes visées ni les auteurs. Les comptes sont remplacés par des codes qui changent d’un jeu de données à l’autre.</p></div>
-<div style="border-top: 3px solid #111111; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 18px; font-weight: 700">Les mineurs protégés</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #2B2B2B">Leurs messages n’apparaissent jamais dans les jeux téléchargeables, seulement en accès encadré, avec le consentement des parents.</p></div>
-<div style="border-top: 3px solid #111111; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 18px; font-weight: 700">Pour le bien commun</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #2B2B2B">Aucun usage commercial ni publicitaire. Les résultats publiés citent la Ligne Rouge et nous sont partagés.</p></div>
+<div style="border-top: 1px solid #111111; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 18px; font-weight: 700">Consentement d’abord</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #2B2B2B">Seules les personnes qui l’acceptent voient leurs messages reçus versés aux données de recherche. Elles peuvent se retirer en tout temps.</p></div>
+<div style="border-top: 1px solid #111111; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 18px; font-weight: 700">Personne n’est nommé</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #2B2B2B">Ni les personnes visées ni les auteurs. Les comptes sont remplacés par des codes qui changent d’un jeu de données à l’autre.</p></div>
+<div style="border-top: 1px solid #111111; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 18px; font-weight: 700">Les mineurs protégés</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #2B2B2B">Leurs messages n’apparaissent jamais dans les jeux téléchargeables, seulement en accès encadré, avec le consentement des parents.</p></div>
+<div style="border-top: 1px solid #111111; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 18px; font-weight: 700">Pour le bien commun</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #2B2B2B">Aucun usage commercial ni publicitaire. Les résultats publiés citent la Ligne Rouge et nous sont partagés.</p></div>
 </div>
 </div>
 </section>
@@ -194,7 +194,7 @@ button{font:inherit;cursor:pointer}
 <p style="margin: 0 0 16px; font-size: 17px; line-height: 1.6; color: #2B2B2B">Pour le corpus anonymisé et les données sensibles. Notre comité répond en moins de 30 jours.</p>
 <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #5E5E5E">Pour citer les indicateurs : La Ligne Rouge (2026). Indicateurs de haine en ligne au Québec, version mensuelle. ligne-rouge.ca/recherche</p>
 </div>
-<div style="flex: 999 1 560px; min-width: 0; border: 3px solid #111111; padding: 28px">
+<div style="flex: 999 1 560px; min-width: 0; border: 1px solid #111111; padding: 28px; border-radius: 12px">
 <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
 <div style="display: flex; flex-direction: column; gap: 6px"><label for="r-nom" style="font-size: 14px; font-weight: 700">Nom</label><input id="r-nom" class="rl-field" type="text" autocomplete="name"></div>
@@ -206,7 +206,7 @@ button{font:inherit;cursor:pointer}
 <div style="display: flex; flex-direction: column; gap: 6px; margin-top: 16px"><label for="r-projet" style="font-size: 14px; font-weight: 700">Votre projet de recherche</label><textarea id="r-projet" class="rl-field" rows="4"></textarea></div>
 <label style="display: flex; gap: 10px; align-items: flex-start; margin-top: 16px; font-size: 15px; line-height: 1.5"><input type="checkbox" style="width: 20px; height: 20px; margin: 2px 0 0; accent-color: #C8102E">Mon projet a reçu, ou recevra avant l’accès, l’approbation d’un comité d’éthique de la recherche.</label>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 20px">
-<button type="button" class="rl-btn" onClick="{{ send }}" style="min-height: 48px; padding: 0 22px; border: 2px solid #C8102E; background: #C8102E; color: #FFFFFF; font-weight: 700; font-size: 16px">Envoyer la demande</button>
+<button type="button" class="rl-btn" onClick="{{ send }}" style="min-height: 48px; padding: 0 22px; border: 1.5px solid #C8102E; background: #C8102E; color: #FFFFFF; font-weight: 700; font-size: 16px; border-radius: 8px">Envoyer la demande</button>
 <span style="font-size: 13px; color: #5E5E5E">Maquette : aucune information n’est envoyée.</span>
 </div>
 </sc-if>
@@ -214,7 +214,7 @@ button{font:inherit;cursor:pointer}
 <div style="display: flex; flex-direction: column; gap: 12px">
 <h3 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 24px">Merci, votre demande est notée.</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #2B2B2B">Dans la vraie plateforme, notre comité vous écrirait pour la suite. Ceci est une maquette : rien n’a été envoyé.</p>
-<button type="button" onClick="{{ reset }}" style="align-self: flex-start; min-height: 44px; padding: 0 16px; border: 2px solid #111111; background: #FFFFFF; color: #111111; font-weight: 600">Nouvelle demande</button>
+<button type="button" onClick="{{ reset }}" style="align-self: flex-start; min-height: 44px; padding: 0 16px; border: 1px solid #111111; background: #FFFFFF; color: #111111; font-weight: 600; border-radius: 8px">Nouvelle demande</button>
 </div>
 </sc-if>
 </div>
