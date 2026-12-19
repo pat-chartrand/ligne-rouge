@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ligne Rouge — connecter ses comptes</title>
+<meta name="description" content="Connectez vos comptes de réseaux sociaux à Ligne Rouge.">
+<meta property="og:title" content="Ligne Rouge — connecter ses comptes">
+<meta property="og:description" content="Connectez vos comptes de réseaux sociaux à Ligne Rouge.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#C8102E}a:hover{color:#8A0B20}
+.rl-btn:hover{background:#8A0B20 !important}
+button{font:inherit;cursor:pointer}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="dc">
+
+<div style="font-family: Inter, system-ui, sans-serif; color: #111111; background: #FFFFFF; min-height: 100vh">
+
+<header style="border-bottom: 1px solid #D9D9D9">
+<div style="max-width: 1200px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+<a href="index.html" aria-label="ligne-rouge.ca, accueil" style="display: flex; align-items: center; text-decoration: none"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -0.02em; color: #111111">ligne<span style="color: #C8102E">—</span>rouge</span></a>
+<span style="font-size: 14px; color: #5E5E5E">Étape 1 sur 2 · Connexion des comptes</span>
+</div>
+</header>
+
+<main style="max-width: 1200px; margin: 0 auto; padding: 64px 32px 96px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+
+<div style="flex: 999 1 560px; min-width: 0">
+<h1 style="margin: 0 0 14px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: clamp(36px, 4.5vw, 56px); line-height: 1.06; letter-spacing: -0.02em">Bonjour Collette. Quels comptes voulez-vous protéger ?</h1>
+<p style="margin: 0 0 36px; font-size: 18px; line-height: 1.55; color: #2B2B2B; max-width: 620px">Ligne Rouge demande un accès en lecture seule. Nous ne publions rien, ne répondons à personne et ne supprimons rien sans votre accord.</p>
+
+<div style="display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{ platforms }}" as="p" hint-placeholder-count="5">
+<div style="background: #FFFFFF; border: 2px solid {{ p.border }}; padding: 18px 20px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
+<span aria-hidden="true" style="width: 44px; height: 44px; background: #111111; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 18px">{{ p.initial }}</span>
+<div style="flex: 1 1 200px; min-width: 0">
+<div style="font-weight: 600; font-size: 17px">{{ p.name }}</div>
+<div style="font-size: 14px; color: #5E5E5E; margin-top: 2px">{{ p.detail }}</div>
+</div>
+<button type="button" onClick="{{ p.toggle }}" style="min-height: 44px; padding: 0 18px; font-weight: 600; font-size: 15px; border: 1px solid {{ p.btnBorder }}; background: {{ p.btnBg }}; color: {{ p.btnColor }}">{{ p.btnLabel }}</button>
+</div>
+</sc-for>
+</div>
+</div>
+
+<aside style="flex: 1 1 360px; min-width: 0; background: #FFFFFF; color: #111111; border: 3px solid #111111; padding: 28px; display: flex; flex-direction: column; gap: 22px">
+<div>
+<h2 style="margin: 0 0 6px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 22px">Ce que vous voulez voir</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #5E5E5E">Les commentaires à partir de ce niveau seront masqués de votre fil. Vous pourrez toujours les consulter dans Ligne Rouge.</p>
+</div>
+<div role="group" aria-label="Seuil de masquage" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{ thresholds }}" as="t" hint-placeholder-count="5">
+<button type="button" onClick="{{ t.pick }}" aria-pressed="{{ t.pressed }}" style="min-height: 64px; border: 2px solid {{ t.border }}; background: {{ t.bg }}; color: #111111; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px">
+<span aria-hidden="true" style="display: flex; gap: 2px"><sc-for list="{{ t.bars }}" as="b" hint-placeholder-count="5"><span style="width: 4px; height: 16px; background: {{ b.color }}"></span></sc-for></span>
+<span style="font-size: 13px; font-weight: 600">{{ t.n }}+</span>
+</button>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #111111; font-weight: 600">{{ thresholdText }}</p>
+<div style="border: 2px solid #1E7A46; background: #EEF7F1; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; gap: 10px"><svg aria-hidden="true" width="22" height="20" viewBox="0 0 24 22"><path d="M12 21 C 5 15.5 2 12.3 2 8.3 C 2 5.3 4.3 3 7.2 3 C 9.2 3 10.9 4.1 12 5.8 C 13.1 4.1 14.8 3 16.8 3 C 19.7 3 22 5.3 22 8.3 C 22 12.3 19 15.5 12 21 Z" fill="#1E7A46"></path></svg><h2 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 18px">Cœurs verts</h2></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #2B2B2B">Les messages bienveillants reçoivent un cœur vert. Choisissez ce que Ligne Rouge en fait.</p>
+<sc-for list="{{ heartOpts }}" as="ho" hint-placeholder-count="2">
+<div style="display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; border-top: 1px solid #B9DCC6; padding-top: 12px">
+<div style="min-width: 0">
+<div style="font-weight: 700; font-size: 15px">{{ ho.title }}</div>
+<div style="font-size: 14px; line-height: 1.45; color: #2B2B2B; margin-top: 2px">{{ ho.text }}</div>
+</div>
+<button type="button" role="switch" aria-checked="{{ ho.checked }}" aria-label="{{ ho.title }}" onClick="{{ ho.toggle }}" style="flex-shrink: 0; min-width: 72px; min-height: 44px; border: 2px solid #1E7A46; background: {{ ho.bg }}; color: {{ ho.color }}; font-weight: 700; font-size: 13px">{{ ho.state }}</button>
+</div>
+</sc-for>
+</div>
+<div style="border-top: 1px solid #D9D9D9; padding-top: 20px">
+<h2 style="margin: 0 0 10px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 18px">Alerte en cas de menace (niveaux 4 et 5)</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #5E5E5E">Texto à vous et à une personne de confiance : [NOM DE LA PERSONNE DE CONFIANCE].</p>
+</div>
+<p style="margin: 0; font-size: 14px; color: #5E5E5E">{{ summary }}</p>
+<a class="rl-btn" href="tableau.html" style="background: #C8102E; color: #FFFFFF; text-decoration: none; padding: 16px 20px; font-weight: 600; font-size: 17px; text-align: center">Lancer l'analyse</a>
+</aside>
+
+</main>
+</div>
+</template>
+<script src="dc.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { on: { instagram: true, facebook: true, x: false, tiktok: false, youtube: false }, threshold: 1, hearts: { top: true, digest: true } };
+  }
+  renderVals() {
+    var self = this;
+    var on = this.state.on;
+    var list = [
+      { id: 'instagram', name: 'Instagram', initial: 'I', detail: 'Commentaires et messages directs' },
+      { id: 'facebook', name: 'Facebook', initial: 'F', detail: 'Commentaires de la page publique' },
+      { id: 'x', name: 'X', initial: 'X', detail: 'Réponses et mentions' },
+      { id: 'tiktok', name: 'TikTok', initial: 'T', detail: 'Commentaires des vidéos' },
+      { id: 'youtube', name: 'YouTube', initial: 'Y', detail: 'Commentaires des vidéos et diffusions' }
+    ];
+    var count = 0;
+    var platforms = list.map(function (p) {
+      var c = !!on[p.id];
+      if (c) count++;
+      return Object.assign({}, p, {
+        detail: c ? 'Connecté · lecture seule' : p.detail,
+        border: c ? '#C8102E' : '#D9D9D9',
+        btnLabel: c ? 'Déconnecter' : 'Connecter',
+        btnBg: c ? '#FFFFFF' : '#111111',
+        btnColor: c ? '#111111' : '#FFFFFF',
+        btnBorder: c ? '#111111' : '#111111',
+        toggle: function () {
+          var next = Object.assign({}, self.state.on);
+          next[p.id] = !next[p.id];
+          self.setState({ on: next });
+        }
+      });
+    });
+    var th = this.state.threshold;
+    var thresholds = [1, 2, 3, 4, 5].map(function (n) {
+      var bars = [];
+      for (var i = 0; i < 5; i++) bars.push({ color: i < n ? '#C8102E' : '#E4E4E4' });
+      var sel = n === th;
+      return { n: n, bars: bars, pressed: sel ? 'true' : 'false', bg: sel ? '#FDECEE' : '#FFFFFF', border: sel ? '#C8102E' : '#D9D9D9', pick: function () { self.setState({ threshold: n }); } };
+    });
+    var texts = {
+      1: 'Masquer tout commentaire d’une ligne rouge et plus. Recommandé.',
+      2: 'Masquer les insultes et au-delà. Les remarques déplacées restent visibles.',
+      3: 'Masquer le harcèlement et au-delà.',
+      4: 'Masquer seulement l’intimidation et les menaces.',
+      5: 'Masquer seulement les menaces de mort ou de sévices graves.'
+    };
+    var hs = this.state.hearts;
+    var heartOpts = [
+      { id: 'top', title: 'Mettre en avant dans mon fil', text: 'Les messages bienveillants remontent en haut de vos commentaires.' },
+      { id: 'digest', title: 'Résumé du soir', text: 'Chaque soir, un court résumé des plus beaux messages de la journée.' }
+    ].map(function (o) {
+      var on = !!hs[o.id];
+      return Object.assign({}, o, { checked: on ? 'true' : 'false', state: on ? 'Actif' : 'Inactif', bg: on ? '#1E7A46' : '#FFFFFF', color: on ? '#FFFFFF' : '#1E7A46',
+        toggle: function () { var n = Object.assign({}, self.state.hearts); n[o.id] = !n[o.id]; self.setState({ hearts: n }); } });
+    });
+    return {
+      heartOpts: heartOpts,
+      platforms: platforms,
+      thresholds: thresholds,
+      thresholdText: texts[th],
+      summary: count === 0 ? 'Aucun compte connecté pour l’instant.' : (count === 1 ? '1 compte connecté.' : count + ' comptes connectés.')
+    };
+  }
+}
+DC.mount(Component);
+</script>
+</body>
+</html>

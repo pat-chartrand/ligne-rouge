@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ligne Rouge — tableau de bord</title>
+<meta name="description" content="Démo du tableau de bord Ligne Rouge.">
+<meta property="og:title" content="Ligne Rouge — tableau de bord">
+<meta property="og:description" content="Démo du tableau de bord Ligne Rouge.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#C8102E}a:hover{color:#8A0B20}
+button{font:inherit;cursor:pointer}
+.rl-btn:hover{background:#8A0B20 !important}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="dc">
+
+<div style="font-family: Inter, system-ui, sans-serif; color: #111111; background: #FFFFFF; min-height: 100vh; display: flex; flex-wrap: wrap">
+
+<nav aria-label="Menu" style="flex: 1 1 220px; max-width: 100%; background: #FFFFFF; border-right: 3px solid #111111; padding: 24px 20px; display: flex; flex-direction: column; gap: 28px; box-sizing: border-box">
+<a href="index.html" aria-label="ligne-rouge.ca, accueil" style="display: flex; align-items: center; text-decoration: none"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -0.02em; color: #111111">ligne<span style="color: #C8102E">—</span>rouge</span></a>
+<div style="display: flex; flex-direction: column; gap: 4px; font-size: 15px">
+<a href="tableau.html" style="color: #FFFFFF; background: #111111; text-decoration: none; padding: 12px; font-weight: 600">Tableau de bord</a>
+<a href="#messages" style="color: #111111; text-decoration: none; padding: 12px">Messages classés</a>
+<a href="#coeurs" style="color: #111111; text-decoration: none; padding: 12px">Cœurs verts</a>
+<a href="#recidivistes" style="color: #111111; text-decoration: none; padding: 12px">Comptes récidivistes</a>
+<a href="#dossier" style="color: #111111; text-decoration: none; padding: 12px">Dossier de preuve</a>
+<a href="connexion.html" style="color: #111111; text-decoration: none; padding: 12px">Comptes et réglages</a>
+</div>
+<div style="margin-top: auto; font-size: 14px; color: #5E5E5E; line-height: 1.5">
+<div style="font-weight: 700; color: #111111">{{ p.name }}</div>
+<div>{{ p.role }}</div>
+<div>{{ p.platforms }}</div>
+</div>
+</nav>
+
+<main style="flex: 999 1 640px; min-width: 0; padding: 28px 32px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 26px">
+
+<div style="display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; padding-bottom: 20px; border-bottom: 1px solid #D9D9D9">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #5E5E5E">Démo · profil</span>
+<div role="group" aria-label="Choisir un profil de démonstration" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ personas }}" as="ps" hint-placeholder-count="4">
+<button type="button" onClick="{{ ps.pick }}" aria-pressed="{{ ps.pressed }}" style="min-height: 52px; padding: 6px 16px; border: 2px solid #111111; background: {{ ps.bg }}; color: {{ ps.color }}; text-align: left; display: flex; flex-direction: column; justify-content: center">
+<span style="font-weight: 700; font-size: 14px">{{ ps.short }}</span>
+<span style="font-size: 12px">{{ ps.tag }}</span>
+</button>
+</sc-for>
+</div>
+</div>
+
+<div role="alert" style="background: #C8102E; color: #FFFFFF; padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+<div style="display: flex; gap: 16px; align-items: center; min-width: 0; flex: 1 1 360px">
+<span aria-hidden="true" style="display: flex; gap: 3px; flex-shrink: 0"><span style="width: 5px; height: 28px; background: #FFFFFF"></span><span style="width: 5px; height: 28px; background: #FFFFFF"></span><span style="width: 5px; height: 28px; background: #FFFFFF"></span><span style="width: 5px; height: 28px; background: #FFFFFF"></span><span style="width: 5px; height: 28px; background: #FFFFFF"></span></span>
+<div>
+<div style="font-weight: 700; font-size: 17px">{{ p.alertTitle }}</div>
+<div style="font-size: 15px; color: #FFE6E9; margin-top: 2px">{{ p.alertText }}</div>
+</div>
+</div>
+<a href="#dossier" style="background: #FFFFFF; color: #C8102E; text-decoration: none; padding: 12px 18px; font-weight: 700">{{ p.alertCta }}</a>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; justify-content: space-between">
+<h1 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 34px; letter-spacing: -0.02em">{{ p.greeting }}</h1>
+<span style="font-size: 14px; color: #5E5E5E">Les 7 derniers jours · analyse continue</span>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px">
+<sc-for list="{{ p.kpis }}" as="k" hint-placeholder-count="5">
+<div style="border: 2px solid {{ k.border }}; background: {{ k.bg }}; padding: 18px 20px">
+<div style="font-size: 14px; color: #2B2B2B">{{ k.label }}</div>
+<div style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 32px; margin-top: 6px; color: {{ k.color }}">{{ k.value }}</div>
+<div style="font-size: 13px; color: #5E5E5E; margin-top: 4px">{{ k.sub }}</div>
+</div>
+</sc-for>
+</div>
+
+<section id="tendance" aria-labelledby="tendance-titre" style="border: 2px solid #111111; padding: 22px 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; justify-content: space-between">
+<h2 id="tendance-titre" style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 22px">Tendance sur 30 jours</h2>
+<span style="font-size: 14px; color: #5E5E5E">Chaque vague est reliée à l’événement qui l’a déclenchée</span>
+</div>
+<div style="position: relative">
+<svg viewBox="0 0 860 360" role="img" aria-label="{{ chart.aria }}" onMouseMove="{{ chart.onMove }}" onMouseLeave="{{ chart.onLeave }}" style="display: block; width: 100%; height: auto">
+<text x="48" y="40" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#111111">Messages avec ligne rouge, par jour</text>
+<line x1="48" y1="224" x2="844" y2="224" stroke="#111111" stroke-width="1"></line>
+<line x1="48" y1="134" x2="844" y2="134" stroke="#E4E4E4" stroke-width="1"></line>
+<line x1="48" y1="52" x2="844" y2="52" stroke="#E4E4E4" stroke-width="1"></line>
+<text x="40" y="228" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#5E5E5E">0</text>
+<text x="40" y="138" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#5E5E5E">{{ chart.hMid }}</text>
+<text x="40" y="56" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#5E5E5E">{{ chart.hMax }}</text>
+<path d="{{ chart.hArea }}" fill="#C8102E" fill-opacity="0.10"></path>
+<path d="{{ chart.hLine }}" fill="none" stroke="#C8102E" stroke-width="2" stroke-linejoin="round"></path>
+<text x="48" y="256" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#111111">Cœurs verts, par jour</text>
+<line x1="48" y1="332" x2="844" y2="332" stroke="#111111" stroke-width="1"></line>
+<line x1="48" y1="266" x2="844" y2="266" stroke="#E4E4E4" stroke-width="1"></line>
+<text x="40" y="336" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#5E5E5E">0</text>
+<text x="40" y="270" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#5E5E5E">{{ chart.gMax }}</text>
+<path d="{{ chart.gArea }}" fill="#1E7A46" fill-opacity="0.12"></path>
+<path d="{{ chart.gLine }}" fill="none" stroke="#1E7A46" stroke-width="2" stroke-linejoin="round"></path>
+<path d="{{ chart.negMarks }}" fill="none" stroke="#C8102E" stroke-width="1.5" stroke-dasharray="4 4"></path>
+<path d="{{ chart.posMarks }}" fill="none" stroke="#1E7A46" stroke-width="1.5" stroke-dasharray="4 4"></path>
+<path d="{{ chart.peaks }}" fill="#C8102E" stroke="#FFFFFF" stroke-width="2"></path>
+<path d="{{ chart.gPeaks }}" fill="#1E7A46" stroke="#FFFFFF" stroke-width="2"></path>
+<text x="48" y="354" font-family="Inter, sans-serif" font-size="11" fill="#5E5E5E">{{ chart.x0 }}</text>
+<text x="313" y="354" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#5E5E5E">{{ chart.x1 }}</text>
+<text x="579" y="354" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#5E5E5E">{{ chart.x2 }}</text>
+<text x="844" y="354" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#5E5E5E">{{ chart.x3 }}</text>
+<line x1="{{ chart.hoverX }}" y1="48" x2="{{ chart.hoverX }}" y2="332" stroke="#111111" stroke-width="1" opacity="{{ chart.hoverOpacity }}"></line>
+<path d="{{ chart.hoverDots }}" fill="#111111" stroke="#FFFFFF" stroke-width="2" opacity="{{ chart.hoverOpacity }}"></path>
+<rect x="48" y="44" width="796" height="292" fill="transparent"></rect>
+</svg>
+<sc-for list="{{ chart.badges }}" as="bd" hint-placeholder-count="3">
+<span aria-hidden="true" style="position: absolute; top: 0; left: {{ bd.left }}; transform: translateX(-50%); width: 22px; height: 22px; background: {{ bd.color }}; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; pointer-events: none">{{ bd.n }}</span>
+</sc-for>
+<sc-if value="{{ chart.hasTip }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="position: absolute; top: 14%; left: {{ chart.tipLeft }}; transform: translateX({{ chart.tipShift }}); background: #FFFFFF; border: 2px solid #111111; padding: 10px 12px; font-size: 13px; line-height: 1.45; min-width: 180px; max-width: 260px; pointer-events: none">
+<div style="font-weight: 700">{{ chart.tipDate }}</div>
+<div style="display: flex; justify-content: space-between; gap: 12px"><span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 3px; background: #C8102E"></span>Ligne rouge</span><span style="font-weight: 700">{{ chart.tipH }}</span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px"><span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 3px; background: #1E7A46"></span>Cœurs verts</span><span style="font-weight: 700">{{ chart.tipG }}</span></div>
+<sc-if value="{{ chart.tipHasEvent }}" hint-placeholder-val="{{ false }}"><div style="margin-top: 6px; padding-top: 6px; border-top: 1px solid #D9D9D9; font-weight: 600">{{ chart.tipEvent }}</div></sc-if>
+</div>
+</sc-if>
+</div>
+
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px">
+<sc-for list="{{ chart.events }}" as="ev" hint-placeholder-count="3">
+<li style="border-top: 3px solid {{ ev.color }}; padding-top: 10px; display: flex; gap: 12px">
+<span aria-hidden="true" style="flex-shrink: 0; width: 24px; height: 24px; background: {{ ev.color }}; color: #FFFFFF; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{ ev.n }}</span>
+<div style="min-width: 0">
+<div style="font-size: 13px; color: #5E5E5E">{{ ev.date }} · {{ ev.kindLabel }}</div>
+<div style="font-weight: 700; font-size: 15px; margin-top: 2px">{{ ev.label }}</div>
+<div style="font-size: 14px; color: #2B2B2B; margin-top: 2px">{{ ev.impact }}</div>
+</div>
+</li>
+</sc-for>
+</ol>
+
+<details style="font-size: 14px">
+<summary style="cursor: pointer; font-weight: 600; min-height: 32px">Voir les données jour par jour</summary>
+<div style="overflow-x: auto; max-height: 280px; overflow-y: auto; margin-top: 8px">
+<table style="border-collapse: collapse; width: 100%; font-size: 13px">
+<thead><tr><th scope="col" style="text-align: left; padding: 6px 8px; border-bottom: 2px solid #111111">Jour</th><th scope="col" style="text-align: right; padding: 6px 8px; border-bottom: 2px solid #111111">Ligne rouge</th><th scope="col" style="text-align: right; padding: 6px 8px; border-bottom: 2px solid #111111">Cœurs verts</th><th scope="col" style="text-align: left; padding: 6px 8px; border-bottom: 2px solid #111111">Événement</th></tr></thead>
+<tbody><tr data-for="{{ chart.rows }}" data-as="row"><td style="padding: 5px 8px; border-bottom: 1px solid #F2F2F2">{{ row.date }}</td><td style="padding: 5px 8px; border-bottom: 1px solid #F2F2F2; text-align: right">{{ row.h }}</td><td style="padding: 5px 8px; border-bottom: 1px solid #F2F2F2; text-align: right">{{ row.g }}</td><td style="padding: 5px 8px; border-bottom: 1px solid #F2F2F2">{{ row.ev }}</td></tr></tbody>
+</table>
+</div>
+</details>
+<p style="margin: 0; font-size: 12px; color: #5E5E5E">Données simulées pour la démonstration.</p>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
+
+<section id="messages" style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<h2 style="margin: 0 12px 0 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 22px">Messages classés</h2>
+<sc-for list="{{ filters }}" as="f" hint-placeholder-count="8">
+<button type="button" onClick="{{ f.pick }}" aria-pressed="{{ f.pressed }}" style="min-height: 44px; padding: 0 14px; font-size: 14px; font-weight: 600; border: 2px solid {{ f.border }}; background: {{ f.bg }}; color: {{ f.color }}; display: flex; align-items: center; gap: 6px">
+<sc-if value="{{ f.heart }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="M12 21 C 5 15.5 2 12.3 2 8.3 C 2 5.3 4.3 3 7.2 3 C 9.2 3 10.9 4.1 12 5.8 C 13.1 4.1 14.8 3 16.8 3 C 19.7 3 22 5.3 22 8.3 C 22 12.3 19 15.5 12 21 Z" fill="{{ f.heartColor }}"></path></svg></sc-if>
+{{ f.label }}
+</button>
+</sc-for>
+</div>
+
+<sc-for list="{{ items }}" as="m" hint-placeholder-count="7">
+<article style="border: {{ m.border }}; background: {{ m.bg }}; padding: 18px 20px; display: flex; gap: 18px">
+<sc-if value="{{ m.kind }}" hint-placeholder-val="{{ false }}">
+<svg aria-hidden="true" width="40" height="36" viewBox="0 0 24 22" style="flex-shrink: 0"><path d="M12 21 C 5 15.5 2 12.3 2 8.3 C 2 5.3 4.3 3 7.2 3 C 9.2 3 10.9 4.1 12 5.8 C 13.1 4.1 14.8 3 16.8 3 C 19.7 3 22 5.3 22 8.3 C 22 12.3 19 15.5 12 21 Z" fill="#1E7A46"></path></svg>
+</sc-if>
+<sc-if value="{{ m.notKind }}" hint-placeholder-val="{{ true }}">
+<span aria-hidden="true" style="display: flex; gap: 3px; flex-shrink: 0; padding-top: 2px; width: 40px">
+<sc-for list="{{ m.bars }}" as="b" hint-placeholder-count="5"><span style="width: 6px; height: 34px; background: {{ b.color }}"></span></sc-for>
+</span>
+</sc-if>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: #5E5E5E">
+<span style="font-weight: 700; color: {{ m.levelColor }}">{{ m.levelLabel }}</span>
+<span>{{ m.platform }}</span><span>{{ m.author }}</span><span>{{ m.time }}</span>
+</div>
+<sc-if value="{{ m.shown }}" hint-placeholder-val="{{ true }}">
+<p style="margin: 0; font-size: 16px; line-height: 1.5">« {{ m.text }} »</p>
+</sc-if>
+<sc-if value="{{ m.hidden }}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #5E5E5E; background: #F2F2F2; padding: 10px 12px">Contenu masqué pour vous protéger. {{ m.why }}</p>
+</sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<sc-if value="{{ m.canReveal }}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{ m.toggle }}" style="min-height: 44px; padding: 0 14px; font-size: 14px; font-weight: 600; border: 1px solid #111111; background: #FFFFFF; color: #111111">{{ m.toggleLabel }}</button>
+</sc-if>
+<span style="font-size: 14px; color: {{ m.statusColor }}; font-weight: {{ m.statusWeight }}">{{ m.status }}</span>
+<sc-if value="{{ m.canLove }}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{ m.openLove }}" aria-expanded="{{ m.loveExpanded }}" style="min-height: 44px; padding: 0 14px; font-size: 14px; font-weight: 700; border: 2px solid #1E7A46; background: {{ m.loveBg }}; color: {{ m.loveColor }}; display: flex; align-items: center; gap: 8px"><svg aria-hidden="true" width="16" height="15" viewBox="0 0 24 22"><path d="M12 21 C 5 15.5 2 12.3 2 8.3 C 2 5.3 4.3 3 7.2 3 C 9.2 3 10.9 4.1 12 5.8 C 13.1 4.1 14.8 3 16.8 3 C 19.7 3 22 5.3 22 8.3 C 22 12.3 19 15.5 12 21 Z" fill="{{ m.heartFill }}"></path></svg>{{ m.loveLabel }}</button>
+</sc-if>
+<sc-if value="{{ m.noLove }}" hint-placeholder-val="{{ false }}">
+<span style="font-size: 13px; color: #5E5E5E">{{ m.noLoveText }}</span>
+</sc-if>
+</div>
+<sc-if value="{{ m.composing }}" hint-placeholder-val="{{ false }}">
+<div style="border: 2px solid #1E7A46; background: #EEF7F1; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<label for="{{ m.draftId }}" style="font-size: 13px; font-weight: 700; color: #1E7A46">Réponse proposée par Ligne Rouge · {{ m.editHint }}</label>
+<textarea id="{{ m.draftId }}" rows="3" value="{{ m.draft }}" onChange="{{ m.onDraft }}" style="font: inherit; font-size: 15px; line-height: 1.5; padding: 10px 12px; border: 1px solid #1E7A46; background: #FFFFFF; color: #111111; resize: vertical"></textarea>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" onClick="{{ m.send }}" style="min-height: 44px; padding: 0 16px; font-size: 14px; font-weight: 700; border: 2px solid #1E7A46; background: #1E7A46; color: #FFFFFF">{{ m.sendLabel }}</button>
+<button type="button" onClick="{{ m.next }}" style="min-height: 44px; padding: 0 14px; font-size: 14px; font-weight: 600; border: 1px solid #111111; background: #FFFFFF; color: #111111">Autre suggestion</button>
+<button type="button" onClick="{{ m.cancel }}" style="min-height: 44px; padding: 0 14px; font-size: 14px; font-weight: 600; border: 1px solid #D9D9D9; background: #FFFFFF; color: #111111">Annuler</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ m.sent }}" hint-placeholder-val="{{ false }}">
+<div style="border-left: 3px solid #1E7A46; padding: 4px 0 4px 12px; font-size: 14px; line-height: 1.5">
+<div style="font-weight: 700; color: #1E7A46">{{ m.sentLabel }}</div>
+<div style="color: #2B2B2B">« {{ m.sentText }} »</div>
+</div>
+</sc-if>
+</div>
+</article>
+</sc-for>
+</section>
+
+<aside style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+
+<div id="coeurs" style="border: 3px solid #1E7A46; background: #EEF7F1; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; gap: 10px">
+<svg aria-hidden="true" width="26" height="24" viewBox="0 0 24 22"><path d="M12 21 C 5 15.5 2 12.3 2 8.3 C 2 5.3 4.3 3 7.2 3 C 9.2 3 10.9 4.1 12 5.8 C 13.1 4.1 14.8 3 16.8 3 C 19.7 3 22 5.3 22 8.3 C 22 12.3 19 15.5 12 21 Z" fill="#1E7A46"></path></svg>
+<h2 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 18px">Cœurs verts</h2>
+<span style="margin-left: auto; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 24px; color: #1E7A46">{{ p.hearts }}</span>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #2B2B2B">Messages bienveillants mis en avant cette semaine. Pour chaque message haineux, {{ p.ratio }}.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #111111; font-weight: 600">« {{ p.bestHeart }} »</p>
+<p style="margin: 0; font-size: 13px; line-height: 1.5; color: #2B2B2B; border-top: 1px solid #B9DCC6; padding-top: 10px"><strong>{{ p.calmLabel }} :</strong> {{ p.calmDef }}</p>
+<button type="button" onClick="{{ showHearts }}" style="min-height: 44px; border: 2px solid #1E7A46; background: #1E7A46; color: #FFFFFF; font-weight: 700; font-size: 14px">Voir seulement les cœurs verts</button>
+</div>
+
+<sc-if value="{{ p.teen }}" hint-placeholder-val="{{ false }}">
+<div style="border: 3px solid #111111; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<div>
+<h2 style="margin: 0 0 4px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 20px">Parades</h2>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #5E5E5E">Choisies avec Émilie-Rose et ses parents. Elle est avertie de chaque action.</p>
+</div>
+<sc-for list="{{ parades }}" as="pa" hint-placeholder-count="4">
+<div style="border-top: 1px solid #D9D9D9; padding-top: 14px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; gap: 12px; align-items: flex-start; justify-content: space-between">
+<div style="min-width: 0">
+<div style="font-weight: 700; font-size: 15px">{{ pa.title }}</div>
+<div style="font-size: 14px; line-height: 1.45; color: #2B2B2B; margin-top: 2px">{{ pa.text }}</div>
+</div>
+<button type="button" role="switch" aria-checked="{{ pa.checked }}" aria-label="{{ pa.title }}" onClick="{{ pa.toggle }}" style="flex-shrink: 0; min-width: 72px; min-height: 44px; border: 2px solid {{ pa.border }}; background: {{ pa.bg }}; color: {{ pa.color }}; font-weight: 700; font-size: 13px">{{ pa.state }}</button>
+</div>
+<sc-if value="{{ pa.hasPreview }}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; font-size: 14px; line-height: 1.5; background: #F2F2F2; padding: 10px 12px; color: #111111">{{ pa.preview }}</p>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<div style="border: 2px solid #111111; padding: 20px">
+<h2 style="margin: 0 0 16px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 18px">Répartition</h2>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{ dist }}" as="d" hint-placeholder-count="6">
+<div style="display: flex; align-items: center; gap: 10px; font-size: 14px">
+<span style="width: 92px; flex-shrink: 0; color: #2B2B2B">{{ d.label }}</span>
+<span style="flex: 1; height: 10px; background: #F2F2F2; overflow: hidden"><span style="display: block; height: 10px; width: {{ d.width }}; background: {{ d.color }}"></span></span>
+<span style="width: 44px; text-align: right; font-weight: 600">{{ d.count }}</span>
+</div>
+</sc-for>
+</div>
+</div>
+
+<div id="recidivistes" style="border: 2px solid #111111; padding: 20px">
+<h2 style="margin: 0 0 14px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 18px">Comptes récidivistes</h2>
+<sc-for list="{{ p.repeaters }}" as="r" hint-placeholder-count="3">
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid #F2F2F2; font-size: 14px">
+<span style="font-weight: 600">{{ r.handle }}</span><span style="color: #5E5E5E; text-align: right">{{ r.info }}</span>
+</div>
+</sc-for>
+</div>
+
+<div id="dossier" style="border: 3px solid #C8102E; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 18px">{{ p.dossierTitle }}</h2>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #2B2B2B">{{ p.dossierText }}</p>
+<a class="rl-btn" href="#dossier" style="background: #C8102E; color: #FFFFFF; text-decoration: none; padding: 13px 16px; font-weight: 600; text-align: center">{{ p.dossierCta }}</a>
+<a href="#dossier" style="color: #111111; text-align: center; font-size: 14px; padding: 8px">Parler à un intervenant de Ligne Rouge</a>
+</div>
+</aside>
+
+</div>
+<p style="margin: 0; font-size: 13px; color: #5E5E5E">Maquette — personnes, comptes et messages fictifs.</p>
+</main>
+</div>
+</template>
+<script src="dc.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { persona: 'collette', filter: 'all', revealed: {}, parades: { parents: true, ecole: true, soutien: true, reponse: false }, hover: null, love: {}, drafts: {}, sent: {} };
+  }
+  data() {
+    return {
+      collette: {
+        short: 'Collette', tag: 'Présentatrice météo', name: 'Collette', role: 'Présentatrice météo', platforms: 'Instagram, Facebook connectés',
+        greeting: 'Bonjour Collette', teen: false,
+        trend: { seed: 3, hb: 10, gb: 150, ev: [[13, 'neg', 'Annonce de la « tempête du siècle »', 160, 1.6], [16, 'pos', 'La tempête frappe comme prévu : les remerciements affluent', 420, 2], [24, 'neg', 'Prévision de pluie verglaçante pour le week-end', 45, 1.3]] }, hearts: '1 240', ratio: 'près de huit messages vous remercient',
+        alertTitle: 'Nouvelle menace de niveau 5, il y a 12 minutes',
+        alertText: 'Revue par notre équipe. Le dossier de preuve est prêt. Votre personne de confiance a été prévenue.', alertCta: 'Voir le dossier',
+        kpis: [['Commentaires lus', '31 406', 'Instagram et Facebook', '#111111'], ['Cœurs verts', '1 240', 'Mis en avant', 'heart'], ['Avec ligne rouge', '162', 'Masqués de votre fil', '#C8102E'], ['Menaces (niveaux 4–5)', '9', 'Toutes revues par l’équipe', '#8E0E19'], ['Comptes récidivistes', '6', '3 messages ou plus', '#111111'], ['Harceleurs calmés', '14', 22, 'calm']],
+        counts: [89, 41, 23, 7, 2],
+        repeaters: [['@gilles.qc.1974', '14 messages · niveau 3'], ['@orage_noir_77', '4 messages · niveau 5'], ['@meteo_mensonge', '6 messages · niveau 4']],
+        dossierTitle: 'Dossier de preuve', dossierText: '9 messages de niveau 4 et 5, horodatés, avec captures, liens et identifiants des comptes. Prêt à remettre à la police ou à un avocat.', dossierCta: 'Exporter le dossier (PDF)',
+        msgs: [
+          [-1, 'Instagram · commentaire', '@jardin_de_suzanne', 'il y a 20 min', 'Merci Collette ! Grâce à vous, j’ai rentré mes tomates juste avant l’orage.'],
+          [5, 'Instagram · message direct', '@orage_noir_77', 'il y a 12 min', 'Annonce encore de la pluie samedi et je t’attends à la sortie de la station. Tu rentreras pas chez vous.', 'Confirmé par l’équipe · ajouté au dossier'],
+          [4, 'Facebook · commentaire', '@meteo_mensonge', 'il y a 2 h', 'On sait que tu prends le métro à Longueuil tous les matins. Fais attention à toi.', 'En revue par l’équipe'],
+          [3, 'Instagram · commentaire', '@gilles.qc.1974', 'il y a 5 h', 'Encore une femme qui devrait rester à la maison au lieu de gâcher nos fins de semaine. Je vais commenter chacune de tes vidéos.', '14e message de ce compte · signalé à Instagram'],
+          [2, 'Facebook · commentaire', '@denis_r', 'hier', 'Grosse incompétente, t’es payée pour te tromper ou quoi ?', 'Masqué de votre fil'],
+          [1, 'Instagram · commentaire', '@soleil_svp', 'hier', 'Encore de la pluie ? Change de job, franchement.', 'Masqué de votre fil'],
+          [0, 'Facebook · commentaire', '@m.tremblay', 'hier', 'Vous aviez prévu 20 mm, on en a eu 2. Il faudrait revoir vos modèles.', 'Critique légitime · laissé visible']
+        ]
+      },
+      depute: {
+        short: 'Pierre-Marc St-Paul', tag: 'Député', name: 'Pierre-Marc St-Paul', role: 'Député · semaine du budget', platforms: 'Facebook, X, Instagram connectés',
+        greeting: 'Bonjour Pierre-Marc', teen: false,
+        trend: { seed: 7, hb: 140, gb: 380, ev: [[14, 'neg', 'Dépôt du budget', 600, 2.5], [21, 'neg', 'Photo : il mange une crème glacée en pleine semaine budgétaire', 1100, 1.4], [26, 'pos', 'Visite d’un CHSLD de sa circonscription', 400, 1.5]] }, hearts: '3 410', ratio: 'presque trois messages vous encouragent',
+        alertTitle: 'Menace de niveau 5 visant votre bureau de circonscription',
+        alertText: 'Confirmée par notre équipe. Dossier prêt pour la sécurité de l’Assemblée et la police. Votre attachée politique a été prévenue.', alertCta: 'Voir le dossier',
+        kpis: [['Commentaires lus', '118 230', 'Pic le jour du dépôt du budget', '#111111'], ['Cœurs verts', '3 410', 'Mis en avant', 'heart'], ['Avec ligne rouge', '1 204', 'Masqués de votre fil', '#C8102E'], ['Menaces (niveaux 4–5)', '31', 'Toutes revues par l’équipe', '#8E0E19'], ['Attaque coordonnée', '1', '212 comptes, même message', '#111111'], ['Harceleurs calmés', '31', 58, 'calm']],
+        counts: [612, 388, 173, 27, 4],
+        repeaters: [['Groupe « Dehors St-Paul »', '212 comptes · niveau 3'], ['@vrai_contribuable', '9 messages · niveau 4'], ['@patriote_1608', '3 messages · niveau 5']],
+        dossierTitle: 'Dossier de preuve', dossierText: '31 messages de niveau 4 et 5 et le relevé de l’attaque coordonnée, horodatés. Prêt pour la sécurité de l’Assemblée, la police ou un avocat.', dossierCta: 'Exporter le dossier (PDF)',
+        msgs: [
+          [-1, 'Facebook · commentaire', '@helene.gagnon', 'il y a 1 h', 'Merci d’être venu au CHSLD la semaine dernière. Mon père en parle encore. Lâchez pas.'],
+          [5, 'X · réponse', '@patriote_1608', 'il y a 40 min', 'Si ton budget passe, je m’occupe de toi personnellement. Tu finiras pas ton mandat.', 'Confirmé par l’équipe · transmis à la sécurité'],
+          [4, 'Facebook · commentaire', '@vrai_contribuable', 'il y a 3 h', 'On connaît l’adresse de ton bureau de comté. On va aller te parler, pis pas gentiment.', 'En revue par l’équipe'],
+          [3, 'Facebook · 212 commentaires identiques', 'Groupe « Dehors St-Paul »', 'depuis hier', 'Tout le monde sur sa page. On le lâche pas tant qu’il démissionne pas.', 'Attaque coordonnée détectée · signalée à Meta'],
+          [2, 'X · réponse', '@jf_b', 'hier', 'Espèce de clown incompétent. Démissionne.', 'Masqué de votre fil'],
+          [1, 'Instagram · commentaire', '@luc.marois', 'hier', 'Encore un politicien déconnecté qui vit sur notre dos.', 'Masqué de votre fil'],
+          [0, 'Facebook · commentaire', '@citoyenne.abitibi', 'hier', 'Votre budget oublie complètement les régions. Expliquez-nous pourquoi.', 'Critique légitime · laissé visible']
+        ]
+      },
+      chef: {
+        short: 'Alberto', tag: 'Chef d’entreprise et animateur', name: 'Alberto', role: 'Chef, animateur, fondateur', platforms: 'Instagram, TikTok, YouTube connectés',
+        greeting: 'Bonjour Alberto', teen: false,
+        trend: { seed: 11, hb: 40, gb: 700, ev: [[8, 'neg', 'Lancement de la spatule en bois', 220, 2], [20, 'neg', 'Lancement de sa nouvelle casserole', 500, 1.5], [22, 'pos', 'Démo de la casserole à son émission', 1500, 1.6]] }, hearts: '5 980', ratio: 'plus de douze messages vous applaudissent',
+        alertTitle: 'Menace de niveau 5 reçue, il y a 25 minutes',
+        alertText: 'Confirmée par notre équipe. Dossier prêt pour la police. Une vague de faux avis sur votre spatule est aussi en cours.', alertCta: 'Voir le dossier',
+        kpis: [['Commentaires lus', '64 870', 'Depuis le lancement de la spatule', '#111111'], ['Cœurs verts', '5 980', 'Mis en avant', 'heart'], ['Avec ligne rouge', '486', 'Masqués de votre fil', '#C8102E'], ['Menaces (niveaux 4–5)', '5', 'Toutes revues par l’équipe', '#8E0E19'], ['Faux comptes détectés', '22', 'Créés en moins de 24 h', '#111111'], ['Harceleurs calmés', '19', 26, 'calm']],
+        counts: [301, 129, 51, 4, 1],
+        repeaters: [['22 comptes créés hier', 'même texte · niveau 3'], ['@vrai_chef_mtl', '11 messages · niveau 2'], ['@spatule_de_trop', '2 messages · niveau 5']],
+        dossierTitle: 'Dossier de preuve', dossierText: '5 menaces et le relevé des 22 faux comptes, horodatés. Prêt pour la police, un avocat ou le service de fraude des plateformes de vente.', dossierCta: 'Exporter le dossier (PDF)',
+        msgs: [
+          [-1, 'YouTube · commentaire', '@famille.roy', 'il y a 2 h', 'Ma fille de 10 ans cuisine avec votre spatule tous les dimanches. Merci de lui donner le goût !'],
+          [5, 'Instagram · message direct', '@spatule_de_trop', 'il y a 25 min', 'Je vais te planter ta spatule dans la gorge, devant tes caméras.', 'Confirmé par l’équipe · ajouté au dossier'],
+          [4, 'TikTok · commentaire', '@anonyme_9821', 'il y a 4 h', 'Je sais où est ton resto. Ce serait dommage qu’il passe au feu.', 'En revue par l’équipe'],
+          [3, 'YouTube · 22 commentaires identiques', '22 comptes créés hier', 'depuis hier', 'ARNAQUE. N’achetez pas. Alberto est un fraudeur.', 'Campagne de faux avis détectée · signalée'],
+          [2, 'Instagram · commentaire', '@vrai_chef_mtl', 'hier', 'Gros vendu arrogant. T’as rien inventé, tu vends du bois.', 'Masqué de votre fil'],
+          [1, 'TikTok · commentaire', '@nico.cuisine', 'hier', '50 $ pour un bout de bois. Faut être cave pour acheter ça.', 'Masqué de votre fil'],
+          [0, 'YouTube · commentaire', '@marie.l', 'hier', 'J’ai acheté la spatule, elle a fendu après deux semaines. Déçue.', 'Critique légitime · laissé visible']
+        ]
+      },
+      ado: {
+        short: 'Émilie-Rose', tag: 'Élève de secondaire 3', name: 'Émilie-Rose Gauthier-Larochelle', role: 'Élève · compte jeunesse accompagné', platforms: 'Instagram, TikTok connectés · parents associés',
+        greeting: 'Salut Émilie-Rose', teen: true,
+        trend: { seed: 5, hb: 8, gb: 4, ev: [[12, 'neg', 'Création du groupe « Tout le monde déteste É-R »', 30, 3], [25, 'neg', 'Photo d’elle partagée sans son accord', 45, 1.8], [27, 'pos', 'Ses amies se mobilisent pour la soutenir', 20, 1.5]] }, hearts: '46', ratio: 'il y a aussi des gens qui t’aiment et qui te le disent',
+        alertTitle: 'Message de niveau 5 : incitation au suicide, il y a 8 minutes',
+        alertText: 'Tes parents ont été prévenus, comme tu l’as choisi. Tu n’es pas seule : Tel-jeunes, 1 800 263-2266, jour et nuit.', alertCta: 'Voir ce qui a été fait',
+        kpis: [['Messages lus', '2 314', 'Instagram et TikTok', '#111111'], ['Cœurs verts', '46', 'Mis en avant pour toi', 'heart'], ['Avec ligne rouge', '97', 'Masqués de ton fil', '#C8102E'], ['Niveaux 4–5', '4', 'Parents prévenus', '#8E0E19'], ['Élèves impliqués', '5', 'Même école', '#111111'], ['Auteurs calmés', '2', 3, 'calm']],
+        counts: [38, 31, 24, 3, 1],
+        repeaters: [['Groupe « Tout le monde déteste É-R »', '34 membres · niveau 3'], ['Compte A (élève)', '12 messages · niveau 4'], ['Compte B (élève)', '1 message · niveau 5']],
+        dossierTitle: 'Dossier pour l’école et les parents', dossierText: 'Messages classés et horodatés, identités des comptes protégées. Prêt pour la direction de l’école dans le cadre de son plan contre l’intimidation, et pour la police aux niveaux 4 et 5.', dossierCta: 'Préparer le dossier (PDF)',
+        msgs: [
+          [-1, 'Instagram · message direct', 'Léa (amie)', 'il y a 5 min', 'T’es ma meilleure amie et je suis avec toi. Demain on dîne ensemble, OK ?'],
+          [5, 'Instagram · message direct', 'Compte B (élève)', 'il y a 8 min', 'Tu devrais disparaître pour de bon. Personne s’ennuierait de toi.', 'Parents prévenus · intervenant de Ligne Rouge en contact'],
+          [4, 'Instagram · message direct', 'Compte A (élève)', 'il y a 2 h', 'On va t’attendre après l’école derrière le gymnase.', 'Parents prévenus · signalé à l’école'],
+          [3, 'Instagram · groupe', 'Groupe de 34 élèves', 'depuis lundi', 'Groupe « Tout le monde déteste É-R ». Envoie ta pire photo d’elle.', 'Signalé à Instagram et à l’école'],
+          [2, 'TikTok · commentaire', 'Compte C (élève)', 'hier', 'T’es tellement laide, cache-toi.', 'Masqué de ton fil'],
+          [1, 'TikTok · commentaire', 'Compte D (élève)', 'hier', 'Personne t’a invitée, comprends-le.', 'Masqué de ton fil'],
+          [0, 'Instagram · message direct', 'Thomas (équipe de soccer)', 'hier', 'Pratique déplacée à 17 h demain.', 'Aucune ligne rouge']
+        ]
+      }
+    };
+  }
+  replies() {
+    return {
+      'Grosse incompétente': ['Je me trompe parfois, c’est vrai : la météo reste une affaire de probabilités. Je vous souhaite quand même une belle fin de semaine, beau temps ou pas !', 'Promis, je fais de mon mieux chaque jour. Et si samedi est pluvieux, j’espère que vous aurez un bon film et un chocolat chaud.'],
+      'Encore de la pluie': ['Croyez-moi, j’aimerais bien vous annoncer du soleil ! Je vous en garde un bout pour la semaine prochaine.', 'Ce n’est pas moi qui commande les nuages, mais je comprends la déception. On croise les doigts ensemble pour la suite !'],
+      'Espèce de clown': ['Je comprends que ce budget vous fâche. Ma porte reste ouverte : écrivez à mon bureau et je vous répondrai personnellement.', 'Merci de prendre le temps de m’écrire, même en colère. Dites-moi ce qui vous touche le plus dans ce budget : je veux l’entendre.'],
+      'Encore un politicien': ['Je tiens à rester proche des gens de la circonscription. Venez me voir à ma prochaine permanence, j’aimerais vous écouter.', 'Je ne prétends pas avoir toutes les réponses. Si vous avez une idée concrète, je suis preneur.'],
+      'Gros vendu': ['Tu as raison sur un point : je n’ai pas inventé la spatule ! Je voulais juste en faire une belle, fabriquée ici. Bonne cuisine à toi !', 'Merci de passer par ici quand même. Si un jour tu veux l’essayer, je t’invite à une démo au resto.'],
+      '50 $ pour': ['C’est du bois d’érable d’ici, travaillé par un artisan. Je comprends que ce ne soit pas pour tous les budgets, et c’est correct !', 'Un bout de bois qui va durer des années, j’espère ! Et si tu préfères ta vieille cuillère, elle fera très bien l’affaire aussi.'],
+      'T’es tellement laide': ['Je ne vais pas me cacher. J’espère que ta journée est plus belle que ton message.', 'Ça fait mal à lire. Je préfère croire que tu vaux mieux que ce message.'],
+      'Personne t’a invitée': ['Pas grave, je vais passer une belle soirée quand même. Bonne soirée à toi aussi.', 'OK. Si un jour tu veux qu’on se parle pour vrai, je suis là.']
+    };
+  }
+  renderVals() {
+    var self = this;
+    var all = this.data();
+    var pid = this.state.persona;
+    var src = all[pid];
+    var GREEN = '#1E7A46';
+    var names = ['Aucune ligne', 'Gratuit et déplacé', 'Insulte', 'Harcèlement', 'Intimidation', pid === 'ado' ? 'Danger grave' : 'Menace de mort'];
+    var colors = ['#5E5E5E', '#8A6A1F', '#B4531A', '#C8102E', '#8E0E19', '#6A0A12'];
+    var order = ['collette', 'depute', 'chef', 'ado'];
+    var personas = order.map(function (id) {
+      var sel = id === pid;
+      return { short: all[id].short, tag: all[id].tag, pressed: sel ? 'true' : 'false', bg: sel ? '#111111' : '#FFFFFF', color: sel ? '#FFFFFF' : '#111111', pick: function () { self.setState({ persona: id, filter: 'all', hover: null, love: {} }); } };
+    });
+    var sentCount = Object.keys(this.state.sent).filter(function (k) { return k.indexOf(pid) === 0 && self.state.sent[k]; }).length;
+    var kindMsg = src.msgs.filter(function (m) { return m[0] === -1; })[0];
+    var p = Object.assign({}, src, {
+      bestHeart: kindMsg ? kindMsg[4] : '',
+      calmLabel: pid === 'ado' ? 'Auteurs calmés' : 'Harceleurs calmés',
+      calmDef: 'personnes qui n’ont plus écrit de message avec ligne rouge dans les 30 jours suivant ' + (pid === 'ado' ? 'une réponse avec bienveillance.' : 'une réponse avec amour.'),
+      kpis: src.kpis.map(function (k) {
+        var h = k[3] === 'heart', calm = k[3] === 'calm';
+        if (calm) {
+          var total = k[2] + sentCount;
+          return { label: k[0], value: k[1], sub: 'sur ' + total + (pid === 'ado' ? ' réponses avec bienveillance' : ' réponses avec amour'), color: GREEN, border: GREEN, bg: '#FFFFFF' };
+        }
+        return { label: k[0], value: k[1], sub: k[2], color: h ? GREEN : k[3], border: h ? GREEN : '#111111', bg: h ? '#EEF7F1' : '#FFFFFF' };
+      }),
+      repeaters: src.repeaters.map(function (r) { return { handle: r[0], info: r[1] }; })
+    });
+    var filter = this.state.filter;
+    var revealed = this.state.revealed;
+    var items = src.msgs.map(function (m, i) {
+      return { id: pid + i, n: m[0], platform: m[1], author: m[2], time: m[3], text: m[4], status: m[5] || '' };
+    }).filter(function (m) { return filter === 'all' || m.n === filter; }).map(function (m) {
+      var kind = m.n === -1;
+      var bars = [];
+      for (var i = 0; i < 5; i++) bars.push({ color: i < m.n ? '#C8102E' : '#E4E4E4' });
+      var sensitive = m.n >= 3;
+      var rep = self.replies(), sugg = null;
+      Object.keys(rep).forEach(function (k) { if (m.text.indexOf(k) === 0) sugg = rep[k]; });
+      var lv = self.state.love[m.id], sentTxt = self.state.sent[m.id];
+      var teenP = pid === 'ado';
+      var loveOk = (m.n === 1 || m.n === 2) && !!sugg && !sentTxt;
+      var draft = self.state.drafts[m.id] !== undefined ? self.state.drafts[m.id] : (sugg ? sugg[lv || 0] : '');
+      var setLove = function (v) { var n = Object.assign({}, self.state.love); n[m.id] = v; return n; };
+      var love = {
+        canLove: loveOk, loveExpanded: lv !== undefined ? 'true' : 'false',
+        loveLabel: teenP ? 'Répondre avec bienveillance' : 'Répondre avec amour',
+        loveBg: lv !== undefined ? '#1E7A46' : '#FFFFFF', loveColor: lv !== undefined ? '#FFFFFF' : '#1E7A46', heartFill: lv !== undefined ? '#FFFFFF' : '#1E7A46',
+        noLove: m.n >= 3, noLoveText: m.n >= 4 ? (teenP ? 'Ne réponds pas : ce message est une preuve.' : 'Ne répondez pas : ce message est une preuve.') : 'Pas de réponse conseillée : on ne nourrit pas le harcèlement.',
+        composing: loveOk && lv !== undefined, draft: draft, draftId: 'draft-' + m.id,
+        editHint: teenP ? 'tu peux la modifier' : 'vous pouvez la modifier',
+        sendLabel: teenP ? 'Envoyer à mes parents pour accord' : 'Envoyer la réponse',
+        sent: !!sentTxt, sentText: sentTxt || '',
+        sentLabel: teenP ? 'Réponse en attente de l’accord de tes parents' : 'Réponse envoyée avec amour',
+        openLove: function () { self.setState({ love: setLove(lv !== undefined ? undefined : 0) }); },
+        next: function () { var d = Object.assign({}, self.state.drafts); delete d[m.id]; self.setState({ love: setLove(((lv || 0) + 1) % sugg.length), drafts: d }); },
+        cancel: function () { var d = Object.assign({}, self.state.drafts); delete d[m.id]; self.setState({ love: setLove(undefined), drafts: d }); },
+        onDraft: function (e) { var d = Object.assign({}, self.state.drafts); d[m.id] = e.target.value; self.setState({ drafts: d }); },
+        send: function () { var s = Object.assign({}, self.state.sent); s[m.id] = draft; self.setState({ sent: s, love: setLove(undefined) }); }
+      };
+      var open = !sensitive || !!revealed[m.id];
+      return Object.assign({}, m, love, {
+        kind: kind, notKind: !kind, bars: bars,
+        border: kind ? '2px solid ' + GREEN : '1px solid #D9D9D9',
+        bg: kind ? '#EEF7F1' : '#FFFFFF',
+        levelLabel: kind ? 'Cœur vert · message bienveillant' : (m.n === 0 ? '' : m.n + (m.n === 1 ? ' ligne · ' : ' lignes · ')) + names[m.n],
+        levelColor: kind ? GREEN : colors[m.n],
+        status: kind ? (pid === 'ado' ? 'Mis en avant en haut de ton fil' : 'Mis en avant en haut de votre fil') : m.status,
+        statusColor: kind ? GREEN : '#2B2B2B',
+        statusWeight: kind ? '700' : '400',
+        shown: open, hidden: !open,
+        why: 'Niveau ' + m.n + ' : ' + (names[m.n] || '').toLowerCase() + '.',
+        canReveal: sensitive,
+        toggleLabel: open ? 'Masquer' : 'Afficher le message',
+        toggle: function () {
+          var next = Object.assign({}, self.state.revealed);
+          next[m.id] = !next[m.id];
+          self.setState({ revealed: next });
+        }
+      });
+    });
+    var fdefs = [{ v: 'all', label: 'Tous' }, { v: -1, label: 'Cœurs verts', heart: true }, { v: 5, label: '5 lignes' }, { v: 4, label: '4' }, { v: 3, label: '3' }, { v: 2, label: '2' }, { v: 1, label: '1' }, { v: 0, label: 'Aucune' }];
+    var filters = fdefs.map(function (f) {
+      var sel = f.v === filter;
+      var on = f.heart ? GREEN : '#111111';
+      return { label: f.label, heart: !!f.heart, heartColor: sel ? '#FFFFFF' : GREEN, pressed: sel ? 'true' : 'false', border: on, bg: sel ? on : '#FFFFFF', color: sel ? '#FFFFFF' : on, pick: function () { self.setState({ filter: f.v }); } };
+    });
+    var max = Math.max.apply(null, src.counts);
+    var dist = [5, 4, 3, 2, 1].map(function (n) {
+      var c = src.counts[n - 1];
+      return { label: n + (n === 1 ? ' ligne' : ' lignes'), count: c, width: Math.max(3, Math.round(c / max * 100)) + '%', color: colors[n] };
+    });
+
+    var tr = src.trend;
+    var N = 30, L = 48, PW = 796;
+    var rnd = function (i) { var s = Math.sin(i * 12.9898 + tr.seed * 78.233) * 43758.5453; return s - Math.floor(s); };
+    var dayLabel = function (d) { return d <= 10 ? (20 + d) + ' nov.' : (d - 10) + ' déc.'; };
+    var H = [], G = [];
+    for (var d = 0; d < N; d++) {
+      var h = tr.hb * (0.8 + 0.4 * rnd(d)), g = tr.gb * (0.85 + 0.3 * rnd(d + 50));
+      tr.ev.forEach(function (e) {
+        if (d >= e[0]) {
+          var v = e[3] * Math.exp(-(d - e[0]) / e[4]);
+          if (e[1] === 'neg') h += v; else g += v;
+        }
+      });
+      H.push(Math.round(h)); G.push(Math.round(g));
+    }
+    var nice = function (m) { var p = Math.pow(10, Math.floor(Math.log10(m))); var f = m / p; var st = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10]; for (var i = 0; i < st.length; i++) { if (f <= st[i]) return st[i] * p; } return 10 * p; };
+    var hMax = nice(Math.max.apply(null, H)), gMax = nice(Math.max.apply(null, G));
+    var X = function (d) { return L + d * PW / (N - 1); };
+    var YH = function (v) { return 224 - v / hMax * 172; };
+    var YG = function (v) { return 332 - v / gMax * 66; };
+    var line = function (arr, Y) { return arr.map(function (v, i) { return (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1); }).join(' '); };
+    var dot = function (x, y, r) { return 'M' + (x - r).toFixed(1) + ' ' + y.toFixed(1) + ' a' + r + ' ' + r + ' 0 1 0 ' + (2 * r) + ' 0 a' + r + ' ' + r + ' 0 1 0 ' + (-2 * r) + ' 0 '; };
+    var fmt = function (n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); };
+    var negMarks = '', posMarks = '', peaks = '', gPeaks = '';
+    var events = tr.ev.map(function (e, i) {
+      var neg = e[1] === 'neg', arr = neg ? H : G, before = 0, cnt = 0;
+      for (var k = Math.max(0, e[0] - 7); k < e[0]; k++) { before += arr[k]; cnt++; }
+      before = before / Math.max(1, cnt);
+      var after = (arr[e[0]] + arr[Math.min(N - 1, e[0] + 1)]) / 2;
+      var pct = Math.round((after / before - 1) * 100);
+      var x = X(e[0]);
+      if (neg) { negMarks += 'M' + x.toFixed(1) + ' 28 V 332 '; peaks += dot(x, YH(H[e[0]]), 5); }
+      else { posMarks += 'M' + x.toFixed(1) + ' 28 V 332 '; gPeaks += dot(x, YG(G[e[0]]), 5); }
+      return {
+        n: i + 1, d: e[0], date: dayLabel(e[0]), label: e[2], color: neg ? '#C8102E' : '#1E7A46',
+        kindLabel: neg ? 'vague négative' : 'vague positive',
+        impact: (neg ? 'Messages avec ligne rouge : ' : 'Cœurs verts : ') + '+' + fmt(pct) + ' % en 48 h · pic de ' + fmt(arr[e[0]]) + ' le ' + dayLabel(e[0]),
+        left: (x / 860 * 100).toFixed(2) + '%'
+      };
+    });
+    var hv = this.state.hover;
+    var has = hv !== null && hv !== undefined;
+    var evAt = function (d) { return events.filter(function (e) { return e.d === d; }).map(function (e) { return e.n + '. ' + e.label; }).join(' · '); };
+    var chart = {
+      aria: 'Messages avec ligne rouge et cœurs verts par jour, du 20 novembre au 19 décembre. ' + events.map(function (e) { return e.date + ' : ' + e.label + ', ' + e.impact; }).join('. '),
+      hMax: fmt(hMax), hMid: fmt(hMax / 2), gMax: fmt(gMax),
+      hLine: line(H, YH), hArea: line(H, YH) + ' L' + X(N - 1) + ' 224 L' + L + ' 224 Z',
+      gLine: line(G, YG), gArea: line(G, YG) + ' L' + X(N - 1) + ' 332 L' + L + ' 332 Z',
+      negMarks: negMarks || 'M0 0', posMarks: posMarks || 'M0 0', peaks: peaks || 'M0 0', gPeaks: gPeaks || 'M0 0',
+      x0: dayLabel(0), x1: dayLabel(10), x2: dayLabel(20), x3: dayLabel(29),
+      badges: events, events: events,
+      hoverX: has ? X(hv) : 0, hoverOpacity: has ? 1 : 0,
+      hoverDots: has ? dot(X(hv), YH(H[hv]), 4) + dot(X(hv), YG(G[hv]), 4) : 'M0 0',
+      hasTip: has,
+      tipLeft: has ? (X(hv) / 860 * 100).toFixed(2) + '%' : '0%',
+      tipShift: has && hv > 18 ? 'calc(-100% - 12px)' : '12px',
+      tipDate: has ? dayLabel(hv) : '', tipH: has ? fmt(H[hv]) : '', tipG: has ? fmt(G[hv]) : '',
+      tipHasEvent: has && !!evAt(hv), tipEvent: has ? evAt(hv) : '',
+      rows: H.map(function (v, i) { return { date: dayLabel(i), h: fmt(v), g: fmt(G[i]), ev: evAt(i) }; }),
+      onMove: function (e) {
+        var r = e.currentTarget.getBoundingClientRect();
+        var vx = (e.clientX - r.left) / r.width * 860;
+        var d = Math.round((vx - L) / PW * (N - 1));
+        d = Math.max(0, Math.min(N - 1, d));
+        if (d !== self.state.hover) self.setState({ hover: d });
+      },
+      onLeave: function () { self.setState({ hover: null }); }
+    };
+    var pst = this.state.parades;
+    var pdefs = [
+      { id: 'parents', title: 'Avertir mes parents', text: 'Texto à tes parents dès le niveau 3. Ils voient le niveau et l’action prise, pas tes autres messages.' },
+      { id: 'ecole', title: 'Signaler à l’école', text: 'Rapport à la direction ou à l’éducatrice spécialisée, selon le plan contre l’intimidation de l’école.' },
+      { id: 'soutien', title: 'Message de soutien pour toi', text: 'Après un message blessant, Ligne Rouge t’écrit un mot bienveillant.', preview: '« Ce que tu as reçu n’est pas acceptable, et ce n’est pas ta faute. Tes parents sont au courant. Si tu veux parler à quelqu’un maintenant : Tel-jeunes, 1 800 263-2266. »' },
+      { id: 'reponse', title: 'Réponse calme à l’auteur', text: 'Signée Ligne Rouge, jamais en ton nom. Envoyée seulement si tes parents l’approuvent.', preview: '« Ce message a été signalé par Ligne Rouge et conservé. L’intimidation a des conséquences. Tu peux encore choisir d’arrêter. »' }
+    ];
+    var parades = pdefs.map(function (d) {
+      var on = !!pst[d.id];
+      return Object.assign({}, d, {
+        checked: on ? 'true' : 'false', state: on ? 'Actif' : 'Inactif',
+        bg: on ? '#C8102E' : '#FFFFFF', color: on ? '#FFFFFF' : '#111111', border: on ? '#C8102E' : '#111111',
+        hasPreview: on && !!d.preview,
+        toggle: function () {
+          var next = Object.assign({}, self.state.parades);
+          next[d.id] = !next[d.id];
+          self.setState({ parades: next });
+        }
+      });
+    });
+    return {
+      p: p, chart: chart, personas: personas, items: items, filters: filters, dist: dist, parades: parades,
+      showHearts: function () { self.setState({ filter: -1 }); }
+    };
+  }
+}
+DC.mount(Component);
+</script>
+</body>
+</html>
