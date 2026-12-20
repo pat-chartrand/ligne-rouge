@@ -20,13 +20,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#F2F2F2}
+body{margin:0;background:#EFE9DF}
 a{color:#C8102E}a:hover{color:#8A0B20}
 button{font:inherit;cursor:pointer}
 .t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%;font-size:13px}
-.t th,.t td{padding:10px 10px;border-bottom:1px solid #D9D9D9;text-align:left;vertical-align:top}
+.t th,.t td{padding:10px 10px;border-bottom:1px solid #E6DFD4;text-align:left;vertical-align:top}
 .t thead th{border-bottom:1px solid #111111;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:0.06em}
 @media (max-width: 700px){.rl-sheet{padding:24px 18px !important;margin:12px 8px 0 !important}}
 @media print{body{background:#FFFFFF}.rl-noprint{display:none !important}.rl-sheet{box-shadow:none !important;margin:0 !important;border:0 !important}}
@@ -36,74 +36,74 @@ button{font:inherit;cursor:pointer}
 <div id="app"></div>
 <template id="dc">
 
-<div style="font-family: Inter, system-ui, sans-serif; color: #111111; background: #F2F2F2; min-height: 100vh; padding: 0 0 64px; border-radius: 12px">
+<div style="font-family: Inter, system-ui, sans-serif; color: #1B1B1B; background: #EFE9DF; min-height: 100vh; padding: 0 0 64px; border-radius: 20px">
 
-<div class="rl-noprint" style="background: #FFFFFF; border-bottom: 1px solid #D9D9D9">
+<div class="rl-noprint" style="background: #FFFFFF; border-bottom: 1px solid #E6DFD4">
 <div style="max-width: 1000px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between">
 <a href="tableau.html" style="color: #111111; font-weight: 600; text-decoration: none; min-height: 44px; display: flex; align-items: center">← Retour au tableau de bord</a>
 <div style="display: flex; flex-wrap: wrap; gap: 8px">
-<span style="display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; min-height: 44px"><span aria-current="true" style="color: #111111">FR</span><span aria-hidden="true" style="color: #BDBDBD">|</span><a href="https://red-line.ca/evidence-file.html" lang="en" hreflang="en" aria-label="English version" style="color: #5E5E5E; text-decoration: none; padding: 10px 4px">EN</a></span>
-<button type="button" onClick="{{ print }}" style="min-height: 44px; padding: 0 18px; border: 1.5px solid #C8102E; background: #C8102E; color: #FFFFFF; font-weight: 700; font-size: 15px; border-radius: 8px">Imprimer ou enregistrer en PDF</button>
-<a href="index.html" style="min-height: 44px; padding: 0 16px; display: flex; align-items: center; border: 1px solid #111111; color: #111111; font-weight: 700; text-decoration: none; border-radius: 8px">Quitter la démo</a>
+<span style="display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; min-height: 44px"><span aria-current="true" style="color: #111111">FR</span><span aria-hidden="true" style="color: #BDBDBD">|</span><a href="https://red-line.ca/evidence-file.html" lang="en" hreflang="en" aria-label="English version" style="color: #5C5650; text-decoration: none; padding: 10px 4px">EN</a></span>
+<button type="button" onClick="{{ print }}" style="min-height: 44px; padding: 0 18px; border: 1.5px solid #C8102E; background: #C8102E; color: #FFFFFF; font-weight: 700; font-size: 15px; border-radius: 999px">Imprimer ou enregistrer en PDF</button>
+<a href="index.html" style="min-height: 44px; padding: 0 16px; display: flex; align-items: center; border: 1px solid #111111; color: #111111; font-weight: 700; text-decoration: none; border-radius: 999px">Quitter la démo</a>
 </div>
 </div>
 </div>
 
-<article class="rl-sheet" style="max-width: 1000px; margin: 32px auto 0; background: #FFFFFF; border: 1px solid #D9D9D9; padding: 48px 56px; box-sizing: border-box; border-radius: 12px">
+<article class="rl-sheet" style="max-width: 1000px; margin: 32px auto 0; background: #FFFFFF; border: 1px solid #E6DFD4; padding: 48px 56px; box-sizing: border-box; border-radius: 20px">
 
-<div style="background: #111111; color: #FFFFFF; padding: 10px 14px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 32px; border-radius: 12px">Exemple fictif · personnes, comptes et messages inventés pour la démonstration</div>
+<div style="background: #111111; color: #FFFFFF; padding: 10px 14px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 32px; border-radius: 20px">Exemple fictif · personnes, comptes et messages inventés pour la démonstration</div>
 
 <header style="display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid #111111; padding-bottom: 24px">
 <div>
-<div style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -0.02em">ligne<span style="color: #C8102E">—</span>rouge</div>
-<h1 style="margin: 16px 0 6px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 40px; line-height: 1.05; letter-spacing: -0.02em">Dossier de preuve</h1>
-<div style="font-size: 16px; color: #2B2B2B">Harcèlement et menace de mort visant une personnalité publique</div>
+<div style="font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 22px; letter-spacing: -0.02em">ligne <span style="display: inline-block; width: 24px; height: 3px; background: #C8102E; vertical-align: middle; border-radius: 2px"></span> rouge</div>
+<h1 style="margin: 16px 0 6px; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 40px; line-height: 1.05; letter-spacing: -0.02em">Dossier de preuve</h1>
+<div style="font-size: 16px; color: #3A3530">Harcèlement et menace de mort visant une personnalité publique</div>
 </div>
 <dl style="margin: 0; display: grid; grid-template-columns: auto auto; gap: 6px 16px; font-size: 14px">
-<dt style="color: #5E5E5E">Dossier n°</dt><dd style="margin: 0; font-family: 'JetBrains Mono', monospace">LR-2026-1219-0042</dd>
-<dt style="color: #5E5E5E">Produit le</dt><dd style="margin: 0">19 déc. 2026, 08 h 31 (HNE)</dd>
-<dt style="color: #5E5E5E">Personne visée</dt><dd style="margin: 0">Nicole, présentatrice météo</dd>
-<dt style="color: #5E5E5E">Destinataire</dt><dd style="margin: 0">Service de police ou avocat</dd>
-<dt style="color: #5E5E5E">Pages</dt><dd style="margin: 0">1 de 1 (exemple)</dd>
+<dt style="color: #5C5650">Dossier n°</dt><dd style="margin: 0; font-family: 'JetBrains Mono', monospace">LR-2026-1219-0042</dd>
+<dt style="color: #5C5650">Produit le</dt><dd style="margin: 0">19 déc. 2026, 08 h 31 (HNE)</dd>
+<dt style="color: #5C5650">Personne visée</dt><dd style="margin: 0">Nicole, présentatrice météo</dd>
+<dt style="color: #5C5650">Destinataire</dt><dd style="margin: 0">Service de police ou avocat</dd>
+<dt style="color: #5C5650">Pages</dt><dd style="margin: 0">1 de 1 (exemple)</dd>
 </dl>
 </header>
 
 <section aria-labelledby="d-resume" style="margin-top: 32px">
-<h2 id="d-resume" style="margin: 0 0 16px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 20px">1. Résumé</h2>
+<h2 id="d-resume" style="margin: 0 0 16px; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 20px">1. Résumé</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px">
-<div style="border: 1.5px solid #C8102E; padding: 14px 16px; border-radius: 12px"><div style="font-size: 13px; color: #5E5E5E">Niveau le plus grave</div><div style="display: flex; align-items: center; gap: 8px; margin-top: 6px"><span aria-hidden="true" style="display: flex; gap: 3px"><span style="width: 5px; height: 22px; background: #C8102E"></span><span style="width: 5px; height: 22px; background: #C8102E"></span><span style="width: 5px; height: 22px; background: #C8102E"></span><span style="width: 5px; height: 22px; background: #C8102E"></span><span style="width: 5px; height: 22px; background: #C8102E"></span></span><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 20px; color: #C8102E">5 · Menace de mort</span></div></div>
-<div style="border: 1px solid #D6D6D6; padding: 14px 16px; border-radius: 12px"><div style="font-size: 13px; color: #5E5E5E">Messages au dossier</div><div style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 26px; margin-top: 4px">5 en 21 jours</div></div>
-<div style="border: 1px solid #D6D6D6; padding: 14px 16px; border-radius: 12px"><div style="font-size: 13px; color: #5E5E5E">Tendance</div><div style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 26px; margin-top: 4px; color: #C8102E">Escalade</div><div style="font-size: 13px; color: #2B2B2B">du niveau 1 au niveau 5</div></div>
-<div style="border: 1px solid #D6D6D6; padding: 14px 16px; border-radius: 12px"><div style="font-size: 13px; color: #5E5E5E">Vérification humaine</div><div style="font-weight: 700; font-size: 15px; margin-top: 6px">Confirmée le 19 déc. 2026 à 08 h 26</div><div style="font-size: 13px; color: #2B2B2B">par un intervenant de la Ligne Rouge</div></div>
+<div style="border: 1.5px solid #C8102E; padding: 14px 16px; border-radius: 20px"><div style="font-size: 13px; color: #5C5650">Niveau le plus grave</div><div style="display: flex; align-items: center; gap: 8px; margin-top: 6px"><span aria-hidden="true" style="display: flex; gap: 3px"><span style="width: 5px; height: 22px; background: #C8102E"></span><span style="width: 5px; height: 22px; background: #C8102E"></span><span style="width: 5px; height: 22px; background: #C8102E"></span><span style="width: 5px; height: 22px; background: #C8102E"></span><span style="width: 5px; height: 22px; background: #C8102E"></span></span><span style="font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 20px; color: #C8102E">5 · Menace de mort</span></div></div>
+<div style="border: 1px solid #ECE5DA; padding: 14px 16px; border-radius: 20px"><div style="font-size: 13px; color: #5C5650">Messages au dossier</div><div style="font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 26px; margin-top: 4px">5 en 21 jours</div></div>
+<div style="border: 1px solid #ECE5DA; padding: 14px 16px; border-radius: 20px"><div style="font-size: 13px; color: #5C5650">Tendance</div><div style="font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 26px; margin-top: 4px; color: #C8102E">Escalade</div><div style="font-size: 13px; color: #3A3530">du niveau 1 au niveau 5</div></div>
+<div style="border: 1px solid #ECE5DA; padding: 14px 16px; border-radius: 20px"><div style="font-size: 13px; color: #5C5650">Vérification humaine</div><div style="font-weight: 700; font-size: 15px; margin-top: 6px">Confirmée le 19 déc. 2026 à 08 h 26</div><div style="font-size: 13px; color: #3A3530">par un intervenant de la Ligne Rouge</div></div>
 </div>
-<p style="margin: 16px 0 0; font-size: 15px; line-height: 1.6; color: #2B2B2B">Un même compte Instagram a écrit cinq messages à la personne visée entre le 28 novembre et le 19 décembre 2026. Les messages passent du mépris à l’insulte, puis au harcèlement, à l’intimidation et enfin à une menace explicite de s’en prendre à elle à la sortie de son lieu de travail.</p>
+<p style="margin: 16px 0 0; font-size: 15px; line-height: 1.6; color: #3A3530">Un même compte Instagram a écrit cinq messages à la personne visée entre le 28 novembre et le 19 décembre 2026. Les messages passent du mépris à l’insulte, puis au harcèlement, à l’intimidation et enfin à une menace explicite de s’en prendre à elle à la sortie de son lieu de travail.</p>
 </section>
 
 <section aria-labelledby="d-auteur" style="margin-top: 36px">
-<h2 id="d-auteur" style="margin: 0 0 16px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 20px">2. Instigateur</h2>
+<h2 id="d-auteur" style="margin: 0 0 16px; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 20px">2. Instigateur</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 24px">
 <dl style="flex: 1 1 360px; margin: 0; display: grid; grid-template-columns: 170px 1fr; gap: 8px 16px; font-size: 14px">
-<dt style="color: #5E5E5E">Compte</dt><dd style="margin: 0; font-weight: 700">@orage_noir_77</dd>
-<dt style="color: #5E5E5E">Plateforme</dt><dd style="margin: 0">Instagram</dd>
-<dt style="color: #5E5E5E">Lien du profil</dt><dd style="margin: 0">[ADRESSE DU PROFIL, saisie au moment de l’export]</dd>
-<dt style="color: #5E5E5E">Identifiant interne</dt><dd style="margin: 0; font-family: 'JetBrains Mono', monospace">ig-48810273391</dd>
-<dt style="color: #5E5E5E">Compte créé le</dt><dd style="margin: 0">2 nov. 2026 (26 jours avant le premier message)</dd>
-<dt style="color: #5E5E5E">Profil</dt><dd style="margin: 0">Sans photo, 12 abonnés, aucune publication</dd>
-<dt style="color: #5E5E5E">Compte possiblement lié</dt><dd style="margin: 0">@meteo_mensonge · style d’écriture semblable, certitude moyenne, à vérifier</dd>
+<dt style="color: #5C5650">Compte</dt><dd style="margin: 0; font-weight: 700">@orage_noir_77</dd>
+<dt style="color: #5C5650">Plateforme</dt><dd style="margin: 0">Instagram</dd>
+<dt style="color: #5C5650">Lien du profil</dt><dd style="margin: 0">[ADRESSE DU PROFIL, saisie au moment de l’export]</dd>
+<dt style="color: #5C5650">Identifiant interne</dt><dd style="margin: 0; font-family: 'JetBrains Mono', monospace">ig-48810273391</dd>
+<dt style="color: #5C5650">Compte créé le</dt><dd style="margin: 0">2 nov. 2026 (26 jours avant le premier message)</dd>
+<dt style="color: #5C5650">Profil</dt><dd style="margin: 0">Sans photo, 12 abonnés, aucune publication</dd>
+<dt style="color: #5C5650">Compte possiblement lié</dt><dd style="margin: 0">@meteo_mensonge · style d’écriture semblable, certitude moyenne, à vérifier</dd>
 </dl>
 <div style="flex: 1 1 260px; min-width: 0">
-<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #5E5E5E; margin-bottom: 10px">Natures de haine</div>
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #5C5650; margin-bottom: 10px">Natures de haine</div>
 <div style="display: flex; flex-direction: column; gap: 8px; font-size: 14px">
-<div style="display: flex; align-items: center; gap: 10px"><span style="width: 120px">Misogynie</span><span style="flex: 1; height: 10px; background: #F2F2F2"><span style="display: block; height: 10px; width: 60%; background: #C8102E"></span></span><strong>3</strong></div>
-<div style="display: flex; align-items: center; gap: 10px"><span style="width: 120px">Mépris</span><span style="flex: 1; height: 10px; background: #F2F2F2"><span style="display: block; height: 10px; width: 40%; background: #C8102E"></span></span><strong>2</strong></div>
+<div style="display: flex; align-items: center; gap: 10px"><span style="width: 120px">Misogynie</span><span style="flex: 1; height: 10px; background: #F3EEE6"><span style="display: block; height: 10px; width: 60%; background: #C8102E"></span></span><strong>3</strong></div>
+<div style="display: flex; align-items: center; gap: 10px"><span style="width: 120px">Mépris</span><span style="flex: 1; height: 10px; background: #F3EEE6"><span style="display: block; height: 10px; width: 40%; background: #C8102E"></span></span><strong>2</strong></div>
 </div>
-<p style="margin: 12px 0 0; font-size: 13px; color: #5E5E5E">Un message peut avoir plus d’une nature.</p>
+<p style="margin: 12px 0 0; font-size: 13px; color: #5C5650">Un message peut avoir plus d’une nature.</p>
 </div>
 </div>
 </section>
 
 <section aria-labelledby="d-tendance" style="margin-top: 36px">
-<h2 id="d-tendance" style="margin: 0 0 16px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 20px">3. Tendance de l’instigateur</h2>
+<h2 id="d-tendance" style="margin: 0 0 16px; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 20px">3. Tendance de l’instigateur</h2>
 <svg viewBox="0 0 880 220" role="img" aria-label="Niveau de chaque message dans le temps : 1 le 28 novembre, 2 et 3 le 3 décembre, 4 le 8 décembre, 5 le 19 décembre. Escalade constante." style="display: block; width: 100%; height: auto">
 <line x1="60" y1="180" x2="860" y2="180" stroke="#111111" stroke-width="1"></line>
 <line x1="60" y1="146" x2="860" y2="146" stroke="#E4E4E4" stroke-width="1"></line>
@@ -111,29 +111,29 @@ button{font:inherit;cursor:pointer}
 <line x1="60" y1="78" x2="860" y2="78" stroke="#E4E4E4" stroke-width="1"></line>
 <line x1="60" y1="44" x2="860" y2="44" stroke="#E4E4E4" stroke-width="1"></line>
 <line x1="60" y1="10" x2="860" y2="10" stroke="#E4E4E4" stroke-width="1"></line>
-<text x="50" y="150" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#5E5E5E">1</text>
-<text x="50" y="116" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#5E5E5E">2</text>
-<text x="50" y="82" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#5E5E5E">3</text>
-<text x="50" y="48" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#5E5E5E">4</text>
-<text x="50" y="14" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#5E5E5E">5</text>
-<text x="14" y="100" font-family="Inter, sans-serif" font-size="11" fill="#5E5E5E" transform="rotate(-90 14 100)" text-anchor="middle">Lignes rouges</text>
+<text x="50" y="150" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#5C5650">1</text>
+<text x="50" y="116" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#5C5650">2</text>
+<text x="50" y="82" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#5C5650">3</text>
+<text x="50" y="48" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#5C5650">4</text>
+<text x="50" y="14" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#5C5650">5</text>
+<text x="14" y="100" font-family="Inter, sans-serif" font-size="11" fill="#5C5650" transform="rotate(-90 14 100)" text-anchor="middle">Lignes rouges</text>
 <path d="M60 146 L250 146 L250 112 L268 112 L268 78 L362 78 L362 44 L860 44 L860 10" fill="none" stroke="#C8102E" stroke-width="2" stroke-dasharray="4 4"></path>
 <path d="M54 146 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0 M244 112 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0 M262 78 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0 M356 44 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0 M848 10 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0" fill="#C8102E" stroke="#FFFFFF" stroke-width="2"></path>
-<text x="60" y="200" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#5E5E5E">28 nov.</text>
-<text x="259" y="200" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#5E5E5E">3 déc.</text>
-<text x="362" y="200" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#5E5E5E">8 déc.</text>
-<text x="854" y="200" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#5E5E5E">19 déc.</text>
+<text x="60" y="200" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#5C5650">28 nov.</text>
+<text x="259" y="200" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#5C5650">3 déc.</text>
+<text x="362" y="200" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#5C5650">8 déc.</text>
+<text x="854" y="200" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#5C5650">19 déc.</text>
 <text x="70" y="140" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#111111">①</text>
 <text x="230" y="106" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#111111">②</text>
 <text x="278" y="74" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#111111">③</text>
 <text x="372" y="40" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#111111">④</text>
 <text x="830" y="26" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#111111">⑤</text>
 </svg>
-<p style="margin: 8px 0 0; font-size: 14px; line-height: 1.55; color: #2B2B2B">Chaque message est plus grave que le précédent. Après une pause de 11 jours, le compte revient avec une menace explicite le jour d’une nouvelle prévision de pluie.</p>
+<p style="margin: 8px 0 0; font-size: 14px; line-height: 1.55; color: #3A3530">Chaque message est plus grave que le précédent. Après une pause de 11 jours, le compte revient avec une menace explicite le jour d’une nouvelle prévision de pluie.</p>
 </section>
 
 <section aria-labelledby="d-messages" style="margin-top: 36px">
-<h2 id="d-messages" style="margin: 0 0 16px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 20px">4. Messages horodatés</h2>
+<h2 id="d-messages" style="margin: 0 0 16px; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 20px">4. Messages horodatés</h2>
 <div style="overflow-x: auto">
 <table class="t">
 <thead><tr><th scope="col" style="width: 4%">N°</th><th scope="col" style="width: 15%">Date et heure (HNE)</th><th scope="col" style="width: 14%">Où</th><th scope="col" style="width: 11%">Niveau</th><th scope="col" style="width: 13%">Nature</th><th scope="col" style="width: 31%">Contenu intégral</th><th scope="col" style="width: 12%">Empreinte</th></tr></thead>
@@ -146,12 +146,12 @@ button{font:inherit;cursor:pointer}
 </tbody>
 </table>
 </div>
-<p style="margin: 10px 0 0; font-size: 13px; line-height: 1.5; color: #5E5E5E">L’empreinte numérique (SHA-256) de chaque capture prouve qu’elle n’a pas été modifiée depuis sa collecte. Les captures complètes, avec l’adresse de chaque message, sont jointes en annexe dans le vrai dossier.</p>
+<p style="margin: 10px 0 0; font-size: 13px; line-height: 1.5; color: #5C5650">L’empreinte numérique (SHA-256) de chaque capture prouve qu’elle n’a pas été modifiée depuis sa collecte. Les captures complètes, avec l’adresse de chaque message, sont jointes en annexe dans le vrai dossier.</p>
 </section>
 
 <section aria-labelledby="d-suite" style="margin-top: 36px; display: flex; flex-wrap: wrap; gap: 24px">
 <div style="flex: 1 1 360px; min-width: 0">
-<h2 id="d-suite" style="margin: 0 0 12px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 20px">5. Recommandations</h2>
+<h2 id="d-suite" style="margin: 0 0 12px; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 20px">5. Recommandations</h2>
 <ol style="margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.6; color: #111111">
 <li>En cas de danger immédiat, composer le 911.</li>
 <li>Porter plainte au service de police de votre secteur et remettre ce dossier.</li>
@@ -159,13 +159,13 @@ button{font:inherit;cursor:pointer}
 <li>Prévenir l’employeur pour la sécurité à l’entrée et à la sortie du travail.</li>
 </ol>
 </div>
-<div style="flex: 1 1 300px; min-width: 0; background: #F2F2F2; padding: 18px 20px; border-radius: 12px">
-<h2 style="margin: 0 0 10px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 16px">Méthode et limites</h2>
-<p style="margin: 0; font-size: 13px; line-height: 1.55; color: #2B2B2B">Messages collectés automatiquement en lecture seule sur le compte de la personne visée, avec son accord. Classement par intelligence artificielle, confirmé par un intervenant pour les niveaux 4 et 5. Ce dossier appuie une plainte ; il ne remplace ni une enquête ni un avis juridique.</p>
+<div style="flex: 1 1 300px; min-width: 0; background: #F3EEE6; padding: 18px 20px; border-radius: 20px">
+<h2 style="margin: 0 0 10px; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 16px">Méthode et limites</h2>
+<p style="margin: 0; font-size: 13px; line-height: 1.55; color: #3A3530">Messages collectés automatiquement en lecture seule sur le compte de la personne visée, avec son accord. Classement par intelligence artificielle, confirmé par un intervenant pour les niveaux 4 et 5. Ce dossier appuie une plainte ; il ne remplace ni une enquête ni un avis juridique.</p>
 </div>
 </section>
 
-<footer style="margin-top: 40px; padding-top: 16px; border-top: 1px solid #D9D9D9; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-size: 12px; color: #5E5E5E">
+<footer style="margin-top: 40px; padding-top: 16px; border-top: 1px solid #E6DFD4; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-size: 12px; color: #5C5650">
 <span>La Ligne Rouge · ligne-rouge.ca · organisme québécois à but non lucratif [en constitution]</span>
 <span>Dossier LR-2026-1219-0042 · EXEMPLE FICTIF</span>
 </footer>
